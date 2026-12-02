@@ -1,0 +1,668 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){try{var t=localStorage.getItem('klikNikTheme')||'dark';if(!['dark','light','dark-gold'].includes(t))t='dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
+
+  <title>Klik Nik — On-call Entry</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090b10;--panel:#12151d;--panel2:#181c26;--line:#303644;--text:#f4f5f7;--muted:#9ca5b5;--red:#ef4444;--red2:#b91c1c;--input:#0d1017;--green:#34d399;--soft:#f3f4f6;--softText:#171923}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top right,rgba(153,27,27,.2),transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:22px 14px 34px}
+    .wrap{width:min(100%,1440px);margin:0 auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#ef4444,#991b1b);box-shadow:0 8px 24px #ef444433;font-size:22px;flex-shrink:0}.eyebrow{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#f87171;margin-bottom:4px}h1{font-size:clamp(22px,4vw,30px);line-height:1.1;margin:0;font-weight:850;letter-spacing:-.035em}.back{border:1px solid #414653;border-radius:11px;padding:10px 12px;color:#d9deea;background:#171a22;font-weight:750;font-size:12px;white-space:nowrap;cursor:pointer}.intro{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 14px}
+    .main-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.8fr);align-items:stretch;gap:18px}#formCard{height:100%}.card{background:linear-gradient(160deg,#151923,#10131a);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.2vw,24px);box-shadow:0 20px 55px #0005;min-width:0}.card-head{display:flex;align-items:center;gap:10px;margin-bottom:17px;padding-bottom:14px;border-bottom:1px solid #2b303b}.head-icon{width:36px;height:36px;border-radius:11px;background:#3a171d;color:#ff8585;display:grid;place-items:center;font-size:17px;flex-shrink:0}.card-head h2{font-size:15px;margin:0 0 3px;font-weight:850}.card-head p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 12px}.procedure-field{grid-column:1/-1}.wch-field,.complication-field{grid-column:auto}.wch-field input{max-width:220px}.complication-field select{max-width:100%}.field{min-width:0}.full{grid-column:1/-1}label{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.045em;font-weight:850;color:#d9deea;margin:0 0 7px}.required{color:#fb6666}.optional{font-size:9px;font-weight:750;color:#929bad;border:1px solid #424958;padding:2px 6px;border-radius:99px;letter-spacing:0}input,select,textarea{width:100%;border:1px solid #343a48;border-radius:11px;background:var(--input);color:var(--text);padding:12px;font:inherit;font-size:13px;outline:none;transition:background .18s,color .18s,border .18s,box-shadow .18s;min-height:45px}input:focus,select:focus,textarea:focus{border-color:#ef4444;box-shadow:0 0 0 3px #ef44441c}input::placeholder,textarea::placeholder{color:#697283}input[type=date],input[type=month]{color-scheme:dark}select{color-scheme:dark}select.has-value{background:var(--soft);color:var(--softText);border-color:#d1d5db;color-scheme:light}select.has-value:focus{border-color:#ef4444;box-shadow:0 0 0 3px #ef444422}textarea{min-height:88px;resize:vertical;line-height:1.5}.hint{font-size:10px;color:#818b9d;margin:6px 1px 0;line-height:1.45}.actions{display:flex;gap:9px;margin-top:20px}.submit,.cancel{flex:1;border:0;border-radius:12px;padding:14px 15px;color:white;font-weight:900;font-size:12px;cursor:pointer}.submit{background:linear-gradient(135deg,#ef4444,#b91c1c);box-shadow:0 9px 24px #dc262633}.cancel{background:#272d39;border:1px solid #424958}.submit:disabled{opacity:.55;cursor:wait}.status{display:none;margin-top:13px;padding:11px 12px;border-radius:11px;font-size:12px;font-weight:750;line-height:1.5;white-space:pre-wrap}.status.success{display:block;background:#10271e;border:1px solid #286447;color:#9ce7bc}.status.error{display:block;background:#32171a;border:1px solid #7f2c34;color:#ffb1b1}
+    .sidebar{display:grid;gap:14px;min-width:0}.daily-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.summary-card{background:linear-gradient(150deg,#171b25,#11141b);border:1px solid var(--line);border-radius:12px;padding:9px 11px;min-width:0}.summary-label{color:var(--muted);font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.summary-value{font-size:22px;font-weight:900;line-height:1.1;margin-top:3px}.summary-date{font-size:10px;color:#fca5a5;margin-top:2px;line-height:1.4}.analytics{padding:13px}.analytics-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:13px}.analytics h2{font-size:15px;margin:0 0 4px}.analytics .sub{font-size:10px;color:var(--muted);line-height:1.5}.segmented{display:flex;gap:4px;background:#0b0e14;border:1px solid #303644;border-radius:11px;padding:4px;flex-shrink:0}.segmented button{background:transparent;border:0;color:#aab2c0;padding:7px 9px;border-radius:8px;font-size:10px;font-weight:850;cursor:pointer}.segmented button.active{background:#b91c1c;color:#fff;box-shadow:0 2px 8px #0004}.chart-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.control label{font-size:9px;color:#9ca5b5;margin-bottom:5px}.control input,.control select{min-height:38px;padding:8px 9px;font-size:11px}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.metric{border:1px solid #303644;background:#0d1017;border-radius:11px;padding:10px}.metric span{display:block;font-size:9px;color:var(--muted);line-height:1.4}.metric strong{display:block;font-size:20px;margin-top:3px}.chart-wrap{height:235px;position:relative;border:1px solid #282e39;border-radius:13px;background:#0c0f15;padding:8px 7px 4px}.chart-wrap canvas{width:100%;height:100%;display:block}.chart-foot{display:flex;justify-content:space-between;gap:10px;color:#7e8797;font-size:9px;margin-top:8px;line-height:1.4}.history-card{margin-top:18px}.history-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.history-panel{border:1px solid #303644;border-radius:14px;overflow:hidden;background:#0e1118;min-width:0}.history-head{padding:13px 14px;background:#171b25;border-bottom:1px solid #303644;display:flex;align-items:center;justify-content:space-between;gap:8px}.history-head h3{margin:0;font-size:12px;font-weight:850}.history-head small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.count{border:1px solid #713038;color:#ffb3b8;background:#32171b;border-radius:999px;padding:5px 8px;font-size:10px;font-weight:900;white-space:nowrap}.history-list{padding:9px;display:grid;gap:8px;max-height:620px;overflow:auto}.entry{border:1px solid #303644;border-radius:11px;padding:11px;background:#141821}.entry-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.entry-title{font-size:12px;font-weight:850;line-height:1.4;overflow-wrap:anywhere}.entry-date{font-size:10px;color:var(--muted);margin-top:3px}.entry-details{font-size:11px;color:#c0c7d4;line-height:1.65;margin-top:8px;overflow-wrap:anywhere}.entry-details strong{color:#f2f3f6;font-weight:750}.edit-button{border:1px solid #733039;background:#32171b;color:#ffb6bb;border-radius:8px;padding:7px 8px;font-size:9px;font-weight:850;cursor:pointer;flex-shrink:0}.empty{padding:20px 12px;color:#7e8797;text-align:center;font-size:12px;line-height:1.5}.loading{padding:20px 12px;color:var(--muted);text-align:center;font-size:12px}.foot{color:#6f7888;text-align:center;font-size:10px;line-height:1.6;margin:16px 8px 0}
+
+    .workload-card{padding:13px}.workload-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.workload-title{font-size:14px;font-weight:850;margin:0 0 3px}.workload-toggle{border:1px solid #713038;background:#32171b;color:#ffb6bb;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:850;cursor:pointer;white-space:nowrap}.workload-content[hidden]{display:none!important}.workload-sub{font-size:10px;color:var(--muted);line-height:1.45;margin:0 0 12px}.workload-section+.workload-section{margin-top:13px;padding-top:12px;border-top:1px solid #303644}.workload-heading{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:850;margin-bottom:9px}.workload-total{color:#ff9fa4;font-size:10px}.workload-list{display:grid;gap:8px;max-height:225px;overflow:auto;padding-right:3px}.workload-row{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:4px 8px;align-items:center}.workload-name{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.workload-count{text-align:right;font-size:11px;font-weight:850;color:#ffb3b8}.workload-track{grid-column:1/-1;height:7px;border-radius:20px;background:#2c303b;overflow:hidden}.workload-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#991b1b,#ff7777)}.workload-empty{font-size:11px;color:var(--muted);padding:10px 0}
+    @media(max-width:900px){.main-layout{grid-template-columns:minmax(0,1fr)}.sidebar{grid-row:2}.main-layout #formCard{grid-row:1}.chart-wrap{height:260px}}
+    @media(max-width:560px){body{padding:15px 10px 25px}.topbar{align-items:flex-start}.back{padding:9px 10px;font-size:10px}.logo{width:40px;height:40px}.grid,.history-grid{grid-template-columns:1fr}.full,.procedure-field,.wch-field,.complication-field{grid-column:auto}.wch-field input{max-width:100%}.card{border-radius:17px}.daily-summary{gap:8px}.summary-card{padding:12px}.summary-value{font-size:25px}.analytics-top{flex-direction:column}.segmented{width:100%}.segmented button{flex:1}.chart-controls{grid-template-columns:1fr 1fr}.metric-row{gap:6px}.metric{padding:8px}.metric strong{font-size:18px}.actions{flex-direction:column}.history-list{max-height:none}}
+
+    .topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .roster-open{border:1px solid #7f3038;background:linear-gradient(135deg,#43171d,#211218);color:#ffdadd;border-radius:11px;padding:10px 13px;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 5px 18px #7f1d1d22}
+    .roster-open:hover{background:linear-gradient(135deg,#641b24,#30131a)}
+    .roster-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(2,4,8,.82);backdrop-filter:blur(7px)}
+    .roster-overlay.open{display:flex}
+    .roster-dialog{width:min(100%,900px);max-height:min(92vh,900px);overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(160deg,#171b25,#0d1016);border:1px solid #44404a;border-radius:20px;box-shadow:0 28px 90px #000b}
+    .roster-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:19px 20px 14px;border-bottom:1px solid var(--line)}
+    .roster-dialog-head h2{font-size:18px;margin:0 0 5px}.roster-dialog-head p{font-size:11px;line-height:1.5;color:var(--muted);margin:0}
+    .roster-close{flex-shrink:0;border:1px solid #424754;background:#202530;color:#f5f5f5;border-radius:10px;width:36px;height:36px;font-size:19px;cursor:pointer}
+    .roster-toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:13px 20px;border-bottom:1px solid var(--line)}
+    .roster-month-control{display:grid;gap:5px;min-width:180px}.roster-month-control label{font-size:9px;font-weight:900;letter-spacing:.1em;color:var(--muted)}
+    .roster-month-control select{background:#0c1017;color:var(--text);border:1px solid #39404d;border-radius:10px;padding:10px 12px;font:inherit;font-size:12px}
+    .roster-toolbar-note{font-size:10px;color:var(--muted);margin-left:auto;line-height:1.4}
+    .roster-days{overflow:auto;padding:14px 20px;min-height:140px}
+    .roster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .roster-day{display:grid;grid-template-columns:minmax(75px,.65fr) minmax(0,1.35fr);align-items:center;gap:9px;padding:8px 10px;border:1px solid #2c323e;border-radius:11px;background:#121720}
+    .roster-day.changed{border-color:#b9434d;background:#24161b}
+    .roster-day-label{font-size:11px;font-weight:850;color:#e8eaf0}.roster-day-label small{display:block;color:var(--muted);font-size:9px;font-weight:600;margin-top:2px}
+    .roster-day select{width:100%;min-width:0;background:#0b0f16;border:1px solid #363d4a;color:#cbd2de;border-radius:9px;padding:8px 9px;font:inherit;font-size:11px}
+    .roster-day select.has-value{background:#f3f4f6;color:#171923;border-color:#e5e7eb}
+    .roster-dialog-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 20px;border-top:1px solid var(--line);background:#10131a}
+    .roster-status{font-size:11px;color:var(--muted);line-height:1.4;flex:1;min-width:150px}.roster-status.success{color:#6ee7b7}.roster-status.error{color:#fca5a5}
+    .roster-actions{display:flex;gap:8px;align-items:center}.roster-reset{border:1px solid #444b59;background:#1b202a;color:#d6dae2;border-radius:10px;padding:10px 12px;font-size:11px;font-weight:850;cursor:pointer}.roster-save{border:0;background:linear-gradient(135deg,#ef4444,#991b1b);color:#fff;border-radius:10px;padding:11px 15px;font-size:11px;font-weight:900;cursor:pointer}.roster-save:disabled{opacity:.55;cursor:wait}
+    @media(max-width:600px){.topbar{align-items:flex-start}.topbar-actions{flex-direction:column;align-items:stretch}.roster-open,.back{white-space:nowrap}.roster-overlay{padding:8px}.roster-dialog{max-height:96vh;border-radius:15px}.roster-dialog-head{padding:14px}.roster-toolbar{padding:11px 14px}.roster-days{padding:10px 12px}.roster-grid{grid-template-columns:1fr}.roster-dialog-foot{padding:11px 14px}.roster-toolbar-note{margin-left:0}}
+
+
+    /* Slightly larger, balanced typography across the form and dashboard */
+    body{font-size:14px}
+    .brand h1{font-size:25px}
+    .brand p{font-size:12px}
+    .card-head h2,.analytics h2{font-size:16px}
+    .card-head p,.analytics .sub{font-size:11px}
+    label{font-size:11px}
+    input,select,textarea{font-size:14px;min-height:47px}
+    .hint{font-size:11px}
+    .submit,.cancel{font-size:13px}
+    .summary-label{font-size:10px}
+    .summary-value{font-size:24px}
+    .summary-date{font-size:11px}
+    .history-head h3{font-size:13px}
+    .history-head small,.chart-foot{font-size:10px}
+    .roster-locked{pointer-events:none;opacity:1;appearance:none;-webkit-appearance:none;background-image:none!important;padding-right:12px;cursor:default}
+    .roster-locked.has-value{background:#f3f4f6!important;color:#171923!important;border-color:#d1d5db!important}
+
+
+    .procedure-add-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}
+    .add-procedure-btn{min-height:46px;border:1px solid #9f343d;background:linear-gradient(135deg,#4b171d,#291219);color:#ffe1e3;border-radius:11px;padding:0 15px;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
+    .add-procedure-btn:hover{background:linear-gradient(135deg,#70202a,#39141c)}
+    .procedure-queue{margin-top:14px;padding:13px;border:1px solid #713038;border-radius:13px;background:#191217}
+    .queue-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:12px}
+    #queueCount{font-size:10px;color:#fca5a5;font-weight:800}
+    .queue-list{display:grid;gap:7px}
+    .queue-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid #36303a;border-radius:9px;background:#12151d;font-size:12px}
+    .queue-item-name{min-width:0;overflow-wrap:anywhere;line-height:1.55}
+    .queue-item-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+    .queue-remove{flex-shrink:0;border:1px solid #4b3038;border-radius:7px;background:#29171c;color:#ffc3c7;padding:5px 8px;font-size:10px;font-weight:850;cursor:pointer}
+    @media(max-width:560px){.procedure-add-row{grid-template-columns:minmax(0,1fr) auto}.add-procedure-btn{padding:0 11px}}
+
+
+    /* KLIK NIK shared theme system + refined clinical workspace */
+    :root{--kn-bg:#090b10;--kn-panel:#141923;--kn-panel2:#10141c;--kn-line:#343c4b;--kn-text:#f4f6fa;--kn-muted:#9ca8ba;--kn-accent:#e34d79;--kn-accent2:#a92e58;--kn-input:#0c1119;--kn-soft:#202633;--kn-shadow:0 16px 42px #0005}
+    :root[data-theme="light"]{color-scheme:light;--kn-bg:#f1f4f8;--kn-panel:#fff;--kn-panel2:#f8fafc;--kn-line:#d7dee8;--kn-text:#182230;--kn-muted:#687588;--kn-accent:#c43d68;--kn-accent2:#9f2850;--kn-input:#fff;--kn-soft:#f1f4f8;--kn-shadow:0 12px 30px #26364a12}
+    :root[data-theme="dark-gold"]{color-scheme:dark;--kn-bg:#0d0d0b;--kn-panel:#1b1913;--kn-panel2:#14130f;--kn-line:#51452b;--kn-text:#f5efdf;--kn-muted:#b5a98d;--kn-accent:#d5aa50;--kn-accent2:#98702b;--kn-input:#11100d;--kn-soft:#282317;--kn-shadow:0 16px 42px #0007}
+    html{background:var(--kn-bg)} body{background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--kn-accent) 13%,transparent),transparent 42%),var(--kn-bg);color:var(--kn-text);transition:background .2s,color .2s}
+    .card,.history-panel,.summary-card,.entry,.metric,.chart-wrap,.procedure-queue,.queue-item,.roster-dialog{background:var(--kn-panel);border-color:var(--kn-line);box-shadow:var(--kn-shadow)}
+    .card{border-radius:18px}.card-head{border-color:var(--kn-line)}.card-head h2,.analytics h2,.workload-title,.history-head h3{color:var(--kn-text)}
+    .intro,.card-head p,.analytics .sub,.workload-sub,.hint,.entry-date,.history-head small,.chart-foot{color:var(--kn-muted)}
+    label{color:var(--kn-text)} input,select,textarea,.control input,.control select,.roster-month-control select,.roster-day select{background:var(--kn-input);color:var(--kn-text);border-color:var(--kn-line)}
+    input:focus,select:focus,textarea:focus{border-color:var(--kn-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--kn-accent) 18%,transparent)}
+    .logo{background:linear-gradient(145deg,var(--kn-accent),var(--kn-accent2));box-shadow:none}.eyebrow{color:var(--kn-accent)}
+    .submit,.roster-save,.segmented button.active{background:linear-gradient(135deg,var(--kn-accent),var(--kn-accent2));box-shadow:none}
+    .roster-open,.add-procedure-btn,.workload-toggle,.edit-button,.queue-remove,.count{border-color:color-mix(in srgb,var(--kn-accent) 48%,var(--kn-line));background:color-mix(in srgb,var(--kn-accent) 13%,var(--kn-panel));color:var(--kn-text)}
+    .cancel,.back,.roster-close,.roster-reset{background:var(--kn-soft);border-color:var(--kn-line);color:var(--kn-text)}
+    .head-icon{background:color-mix(in srgb,var(--kn-accent) 16%,var(--kn-panel));color:var(--kn-accent)}
+    .history-head{background:var(--kn-panel2);border-color:var(--kn-line)}.entry-details{color:var(--kn-muted)}.entry-details strong{color:var(--kn-text)}
+    .segmented,.chart-wrap,.metric,.history-panel,.procedure-queue{background:var(--kn-panel2);border-color:var(--kn-line)}.segmented button{color:var(--kn-muted)}
+    .workload-track{background:var(--kn-soft)}.workload-fill{background:linear-gradient(90deg,var(--kn-accent2),var(--kn-accent))}.workload-count,.workload-total{color:var(--kn-accent)}
+    .roster-dialog{background:var(--kn-panel);color:var(--kn-text)}.roster-dialog-foot{background:var(--kn-panel2);border-color:var(--kn-line)}.roster-day{background:var(--kn-panel2);border-color:var(--kn-line)}.roster-day-label{color:var(--kn-text)}
+    .topbar-end{display:flex;align-items:center;gap:8px}.theme-wrap{position:relative}.theme-trigger{width:38px;height:38px;border:1px solid var(--kn-line);border-radius:11px;background:var(--kn-panel);color:var(--kn-muted);font-size:17px;cursor:pointer}.theme-trigger:hover{color:var(--kn-accent);border-color:var(--kn-accent)}
+    .theme-menu{position:absolute;right:0;top:46px;z-index:10001;width:190px;padding:8px;border:1px solid var(--kn-line);border-radius:13px;background:var(--kn-panel);box-shadow:0 14px 38px #0005}.theme-menu[hidden]{display:none}.theme-menu-title{padding:6px 8px 8px;color:var(--kn-muted);font-size:9px;font-weight:900;letter-spacing:.12em}.theme-menu button{display:flex;align-items:center;gap:9px;width:100%;padding:9px 8px;border:0;border-radius:8px;background:transparent;color:var(--kn-text);font-size:12px;text-align:left;cursor:pointer}.theme-menu button:hover,.theme-menu button.selected{background:var(--kn-soft)}.theme-menu button i{margin-left:auto;width:7px;height:7px;border-radius:50%;background:transparent}.theme-menu button.selected i{background:var(--kn-accent)}
+    /* More focused layout and tighter information density */
+    .wrap{width:min(100%,1380px)}body{padding-top:18px}.topbar{margin-bottom:10px}.intro{margin-bottom:12px}.main-layout{gap:14px;grid-template-columns:minmax(0,1.55fr) minmax(285px,.82fr)}.card{padding:clamp(15px,2vw,21px)}.grid{gap:13px 12px}.daily-summary{gap:8px}.summary-card{padding:11px}.summary-value{font-size:23px}.chart-wrap{height:215px}.history-card{margin-top:14px}.history-list{max-height:480px}
+    .topbar-actions{gap:7px}.roster-open,.back{padding:9px 11px}.roster-open{font-size:10px}.actions{margin-top:17px}
+    @media(max-width:900px){.main-layout{grid-template-columns:1fr}.sidebar{grid-row:2}.main-layout #formCard{grid-row:1}}
+    @media(max-width:600px){body{padding:12px 9px 22px}.topbar{gap:8px}.topbar-actions{flex-direction:row;align-items:center}.topbar-end{gap:6px}.roster-open{padding:8px 9px;font-size:9px}.back{padding:8px 9px}.theme-trigger{width:35px;height:35px}.brand h1{font-size:22px}.card{padding:14px;border-radius:15px}.chart-wrap{height:220px}.history-grid{gap:9px}}
+
+
+    /* Activity explorer: searchable history + monthly calendar */
+    .activity-explorer{margin-top:14px}.activity-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.activity-search{flex:1;min-width:220px}.activity-search input{min-height:42px}.activity-meta{font-size:10px;color:var(--kn-muted)}
+    .activity-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:14px}.calendar-panel,.search-results{border:1px solid var(--kn-line);border-radius:14px;background:var(--kn-panel2);overflow:hidden;min-width:0}.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-bottom:1px solid var(--kn-line)}.calendar-head strong{font-size:13px}.calendar-nav{display:flex;align-items:center;gap:6px}.calendar-nav button{border:1px solid var(--kn-line);background:var(--kn-panel);color:var(--kn-text);border-radius:8px;padding:7px 10px;cursor:pointer}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:10px}.calendar-weekday{text-align:center;color:var(--kn-muted);font-size:9px;font-weight:900;padding:5px 0}.calendar-day{min-height:58px;border:1px solid var(--kn-line);border-radius:9px;background:var(--kn-panel);color:var(--kn-text);padding:6px 4px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}.calendar-day:disabled{opacity:.28;cursor:default}.calendar-day.selected{outline:2px solid var(--kn-accent);border-color:var(--kn-accent)}.calendar-day.today{box-shadow:inset 0 0 0 1px var(--kn-accent)}/* Calendar typography: calm staff labels, clear date/count contrast */
+    .calendar-day{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:22px 5px 6px;background:var(--kn-panel);}
+    .calendar-day .day-num{position:absolute;top:5px;right:7px;font-size:11px;line-height:1;font-weight:850;color:#aeb8c8;}
+    .calendar-day .day-staff{display:grid;gap:2px;min-width:0;margin-top:0;font-size:7px;line-height:1.2;font-weight:650;color:#9ba8b9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .calendar-day .day-staff span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .calendar-day .day-staff .unassigned{color:#6f7a8b;opacity:1;}
+    .calendar-day .day-count{display:block;margin-top:2px;font-size:9px;line-height:1.15;font-weight:900;color:#67d6c2;}
+    .calendar-day.has-staff{min-height:70px;}
+    .calendar-day.selected .day-num{color:#fff;}
+    .calendar-day.today .day-num{color:#f4c66a;}
+    @media(max-width:760px){.calendar-day.has-staff{min-height:62px}.calendar-day .day-staff{font-size:6px;letter-spacing:0}.calendar-day .day-num{top:5px;right:5px}.calendar-day .day-count{font-size:8px}}.calendar-legend{padding:0 12px 12px;color:var(--kn-muted);font-size:10px}.search-results-head{padding:12px;border-bottom:1px solid var(--kn-line);display:flex;justify-content:space-between;gap:8px;align-items:center}.search-results-head strong{font-size:12px}.search-results-list{padding:9px;display:grid;gap:8px;max-height:440px;overflow:auto}.activity-empty{padding:22px 12px;text-align:center;color:var(--kn-muted);font-size:11px;line-height:1.6}.activity-entry{border:1px solid var(--kn-line);border-radius:10px;padding:10px;background:var(--kn-panel)}.activity-entry strong{font-size:11px}.activity-entry small{display:block;color:var(--kn-muted);font-size:10px;margin-top:4px;line-height:1.5}.activity-entry .edit-button{margin-top:8px}.activity-filter-note{font-size:10px;color:var(--kn-muted);padding:0 12px 10px}
+    @media(max-width:760px){.activity-layout{grid-template-columns:1fr}.calendar-day{min-height:48px}}
+
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar"><div class="brand"><div class="logo">✚</div><div><div class="eyebrow">Klik Nik • Page 3</div><h1>On-call Entry</h1></div></div><div class="topbar-actions"><button class="roster-open" type="button" id="openRosterButton">▦ MA On-Call Roster</button><button class="roster-open" type="button" id="openMORosterButton">▦ MO On-Call Roster</button><div class="topbar-end"><div class="theme-wrap"><button class="theme-trigger" id="themeTrigger" type="button" aria-label="Appearance settings" aria-expanded="false" title="Appearance">◐</button><div class="theme-menu" id="themeMenu" hidden><div class="theme-menu-title">APPEARANCE</div><button type="button" data-theme-choice="dark">● <span>Dark Pink</span><i></i></button><button type="button" data-theme-choice="light">○ <span>Light Clinical</span><i></i></button><button type="button" data-theme-choice="dark-gold">◆ <span>Dark Gold</span><i></i></button></div></div><button class="back" type="button" id="backButton">← Census</button></div></div></header>
+    <p class="intro">Record, review and edit on-call procedures. Your summaries and graphs update from the saved spreadsheet records.</p>
+
+    <div class="main-layout">
+      <section class="card" id="formCard">
+        <div class="card-head"><div class="head-icon">▤</div><div><h2 id="formHeading">Procedure Details</h2><p id="formSubheading">New entries are added at the top of the ONCALL 1 table.</p></div></div>
+        <form id="oncallForm"><div class="grid">
+          <div class="field"><label for="date">SHIFT DATE <span class="required">*</span></label><input id="date" name="date" type="date" required><p class="hint">The date the shift started.</p></div>
+          <div class="field procedure-field"><label for="procedure">PROCEDURE <span class="required">*</span></label><div class="procedure-add-row"><select id="procedure" name="procedure" required><option value="">Loading procedures…</option></select><button type="button" class="add-procedure-btn" id="addProcedureButton">＋ Add</button></div><p class="hint">Select a procedure and tap Add to build a list before submitting.</p></div>
+          <div class="field"><label for="maName">MA ON-CALL <span class="required">*</span></label><select id="maName" name="maName" required aria-readonly="true" tabindex="-1" class="roster-locked"><option value="">Select a shift date first…</option></select><p class="hint" id="maRosterHint">Automatically assigned from the MA On-Call Roster.</p></div>
+          <div class="field"><label for="moName">MO ON-CALL <span class="optional">OPTIONAL</span></label><select id="moName" name="moName" aria-readonly="true" tabindex="-1" class="roster-locked"><option value="">Select a shift date first…</option></select><p class="hint" id="moRosterHint">Automatically assigned from the MO On-Call Roster.</p></div>
+          <div class="field wch-field"><label for="wch">WCH NUMBER <span class="optional">OPTIONAL</span></label><input id="wch" name="wch" type="text" inputmode="numeric" pattern="[0-9]{1,7}" maxlength="7" placeholder="7 digits" autocomplete="off"><p class="hint">Digits only. Short numbers are padded with zeros.</p></div>
+          <div class="field complication-field"><label for="complication">COMPLICATION <span class="optional">OPTIONAL</span></label><select id="complication" name="complication"><option value="">— No complication / select —</option></select><p class="hint">Options from XCOMP!G10:K18.</p></div>
+        </div><section class="procedure-queue" id="procedureQueueCard" hidden><div class="queue-head"><strong>Procedures to submit</strong><span id="queueCount">0 entries</span></div><div id="procedureQueueList" class="queue-list"></div><p class="hint">Each queued record keeps its own date, MA/MO assignment, WCH number and complication. Edit any record before submitting the full list.</p></section><div class="actions"><button class="submit" id="submitButton" type="submit">SUBMIT ENTRY ↗</button><button class="cancel" id="cancelEditButton" type="button" hidden>Cancel editing</button></div><div id="status" class="status" role="status" aria-live="polite"></div></form>
+      </section>
+
+      <aside class="sidebar" aria-label="On-call summaries and graphs">
+        <div class="daily-summary">
+          <div class="summary-card"><div class="summary-label">Today's shift-date entries</div><div class="summary-value" id="todayCount">—</div><div class="summary-date" id="todayDate">Loading…</div></div>
+          <div class="summary-card"><div class="summary-label">Yesterday's shift-date entries</div><div class="summary-value" id="yesterdayCount">—</div><div class="summary-date" id="yesterdayDate">Loading…</div></div>
+        </div>
+        <section class="card analytics">
+          <div class="analytics-top"><div><h2 id="chartTitle">On-call Summary</h2><div class="sub" id="chartSubtitle">Explore daily, monthly and yearly totals.</div></div><div class="segmented" role="group" aria-label="Graph period"><button type="button" class="active" data-period="daily">Daily</button><button type="button" data-period="monthly">Monthly</button><button type="button" data-period="yearly">Yearly</button></div></div>
+          <div class="chart-controls">
+            <div class="control" id="monthControl"><label for="monthPicker">MONTH</label><input id="monthPicker" type="month"></div>
+            <div class="control" id="yearControl"><label for="yearPicker">YEAR</label><select id="yearPicker"></select></div>
+            <div class="control"><label for="groupBy">SUMMARY / FILTER BY</label><select id="groupBy"><option value="date">Date</option><option value="procedure">Procedure</option><option value="maName">MA</option><option value="moName">MO</option></select></div>
+            <div class="control"><label for="filterValue">MATCH VALUE (OPTIONAL)</label><select id="filterValue"><option value="">All values</option></select></div>
+          </div>
+          <div class="metric-row"><div class="metric"><span>Matching entries</span><strong id="metricTotal">—</strong></div><div class="metric"><span>Unique procedures</span><strong id="metricProcedures">—</strong></div><div class="metric"><span>Dates covered</span><strong id="metricDates">—</strong></div></div>
+          <div class="chart-wrap"><canvas id="summaryChart" aria-label="On-call summary graph"></canvas></div>
+          <div class="chart-foot"><span id="chartFootLeft">Based on saved entries</span><span id="chartFootRight">Select a period or filter</span></div>
+        </section>
+
+        <section class="card workload-card" aria-label="Staff workload">
+          <div class="workload-head"><h2 class="workload-title">Staff Workload</h2><button class="workload-toggle" id="workloadToggle" type="button" aria-expanded="false" aria-controls="workloadContent">Show</button></div>
+          <div class="workload-content" id="workloadContent" hidden>
+          <p class="workload-sub">Procedures per staff member · follows the selected period and summary filters.</p>
+          <div class="workload-section">
+            <div class="workload-heading"><span>MA · Procedures</span><span class="workload-total" id="maWorkloadTotal">—</span></div>
+            <div class="workload-list" id="maWorkload"><div class="workload-empty">Loading staff workload…</div></div>
+          </div>
+          <div class="workload-section">
+            <div class="workload-heading"><span>MO · Procedures</span><span class="workload-total" id="moWorkloadTotal">—</span></div>
+            <div class="workload-list" id="moWorkload"><div class="workload-empty">Loading staff workload…</div></div>
+          </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="card history-card"><div class="card-head"><div class="head-icon">◷</div><div><h2>Recent On-call History</h2><p>Today's and yesterday's entries by shift-start date. Use Edit to load an existing record into the form.</p></div></div>
+      <div class="history-grid">
+        <section class="history-panel"><div class="history-head"><div><h3>Today</h3><small id="todayHistoryDate">Loading date…</small></div><span class="count" id="todayHistoryCount">—</span></div><div class="history-list" id="todayHistory"><div class="loading">Loading today's entries…</div></div></section>
+        <section class="history-panel"><div class="history-head"><div><h3>Yesterday</h3><small id="yesterdayHistoryDate">Loading date…</small></div><span class="count" id="yesterdayHistoryCount">—</span></div><div class="history-list" id="yesterdayHistory"><div class="loading">Loading yesterday's entries…</div></div></section>
+      </div>
+    </section>
+    <section class="card activity-explorer" aria-label="On-call activity explorer">
+      <div class="card-head"><div class="head-icon">▦</div><div><h2>Activity Explorer</h2><p>Browse records by shift date or search across the saved on-call history.</p></div></div>
+      <div class="activity-toolbar"><div class="activity-search"><input id="historySearch" type="search" placeholder="Search WCH, procedure, MA, MO, complication or date…" autocomplete="off" aria-label="Search on-call history"></div><span class="activity-meta" id="searchResultCount">Search all loaded records</span></div>
+      <div class="activity-layout">
+        <section class="calendar-panel"><div class="calendar-head"><strong id="activityMonthLabel">Monthly activity</strong><div class="calendar-nav"><button type="button" id="activityPrevMonth" aria-label="Previous month">‹</button><button type="button" id="activityToday">Today</button><button type="button" id="activityNextMonth" aria-label="Next month">›</button></div></div><div class="calendar-grid" id="activityCalendar"></div><div class="calendar-legend" id="calendarSelectionNote">Select a date to view its records in the results panel.</div></section>
+        <section class="search-results"><div class="search-results-head"><strong id="activityResultsTitle">Selected date / search results</strong><span class="count" id="activityResultsCount">0</span></div><div class="activity-filter-note" id="activityFilterNote">Choose a calendar date or enter a search term.</div><div class="search-results-list" id="activityResults"><div class="activity-empty">No date selected yet.</div></div></section>
+      </div>
+    </section>
+
+    <p class="foot">Saved to <strong>ONCALL 1</strong> · W, X, AC, AE, AG and AH · starting at row 14</p>
+  </main>
+
+
+  <div class="roster-overlay" id="rosterOverlay" role="dialog" aria-modal="true" aria-labelledby="rosterTitle">
+    <section class="roster-dialog">
+      <header class="roster-dialog-head">
+        <div><h2 id="rosterTitle">MA On-Call Roster</h2><p id="rosterDescription">Edit daily assignments in the existing ONCALL 1 calendar. Changes are written to the selected month cells only.</p></div>
+        <button type="button" class="roster-close" id="closeRosterButton" aria-label="Close roster">×</button>
+      </header>
+      <div class="roster-toolbar">
+        <div class="roster-month-control"><label for="rosterMonth">SELECT MONTH</label><select id="rosterMonth">
+          <option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option>
+        </select></div>
+        <div class="roster-toolbar-note" id="rosterMonthNote">Loading roster…</div>
+      </div>
+      <div class="roster-days"><div class="roster-grid" id="rosterDays"><div class="loading">Loading roster…</div></div></div>
+      <footer class="roster-dialog-foot">
+        <div class="roster-status" id="rosterStatus" role="status" aria-live="polite">Choose a month to edit the assignments.</div>
+        <div class="roster-actions"><button type="button" class="roster-reset" id="resetRosterButton">Discard changes</button><button type="button" class="roster-save" id="saveRosterButton">Save changes</button></div>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    const form=document.getElementById('oncallForm'),submitButton=document.getElementById('submitButton'),cancelEditButton=document.getElementById('cancelEditButton'),statusBox=document.getElementById('status'),dateInput=document.getElementById('date');
+    let editingRow=null,pageData=null,currentPeriod='daily';
+    function localDateInputValue(date=new Date()){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')}
+    function prettyDate(key){if(!key)return 'Date not recorded';const p=key.split('-').map(Number);if(p.length!==3||!p[0])return key;return new Date(p[0],p[1]-1,p[2]).toLocaleDateString(undefined,{weekday:'short',day:'2-digit',month:'short',year:'numeric'})}
+    function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    function setSelectOptions(select,options,placeholder){const previous=select.value;select.innerHTML='';const first=document.createElement('option');first.value='';first.textContent=placeholder;select.appendChild(first);(options||[]).forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;select.appendChild(option)});if(previous&&[...select.options].some(o=>o.value===previous))select.value=previous;updateSelectLook(select)}
+    function ensureSelectValue(select,value){const wanted=String(value||'');if(!wanted){select.value='';updateSelectLook(select);return}if(![...select.options].some(o=>o.value===wanted)){const option=document.createElement('option');option.value=wanted;option.textContent=wanted+' (existing entry)';select.appendChild(option)}select.value=wanted;updateSelectLook(select)}
+    function updateSelectLook(select){select.classList.toggle('has-value',Boolean(select.value))}
+    document.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>updateSelectLook(s)));
+    const wchInput=document.getElementById('wch');
+    wchInput.addEventListener('input',()=>{wchInput.value=wchInput.value.replace(/\D/g,'').slice(0,7)});
+    wchInput.addEventListener('blur',()=>{if(wchInput.value)wchInput.value=wchInput.value.padStart(7,'0')});
+    document.getElementById('workloadContent').hidden=true;
+    document.getElementById('workloadToggle').textContent='Show';
+    document.getElementById('workloadToggle').setAttribute('aria-expanded','false');
+    document.getElementById('workloadToggle').addEventListener('click',()=>{const content=document.getElementById('workloadContent'),button=document.getElementById('workloadToggle');content.hidden=!content.hidden;button.textContent=content.hidden?'Show':'Hide';button.setAttribute('aria-expanded',String(!content.hidden))});
+    function showStatus(message,type){statusBox.textContent=message;statusBox.className='status '+type;statusBox.style.display='block'}function clearStatus(){statusBox.className='status';statusBox.style.display='none';statusBox.textContent=''}
+    document.getElementById('backButton').addEventListener('click',()=>{window.top.location.href='https://script.google.com/macros/s/AKfycbxXazvd5XBuWPESd1qh3E46ww8j__Rouw_gpdX-JDbY6AT0QXaOMs5nwNuCpZixMuPl/exec'});
+
+    function renderHistory(containerId,entries){const container=document.getElementById(containerId);if(!entries||!entries.length){container.innerHTML='<div class="empty">No entries for this shift date.</div>';return}container.innerHTML=entries.map(entry=>`<article class="entry"><div class="entry-top"><div><div class="entry-title">${escapeHtml(entry.procedure||'Procedure not recorded')}</div><div class="entry-date">${escapeHtml(entry.dateDisplay||prettyDate(entry.date))} · Row ${Number(entry.rowNumber)}</div></div><button class="edit-button" type="button" data-row="${Number(entry.rowNumber)}">EDIT</button></div><div class="entry-details"><div><strong>MA:</strong> ${escapeHtml(entry.maName||'—')}</div><div><strong>MO:</strong> ${escapeHtml(entry.moName||'—')}</div>${entry.wch?`<div><strong>WCH:</strong> ${escapeHtml(entry.wch)}</div>`:''}${entry.complication?`<div><strong>Complication:</strong> ${escapeHtml(entry.complication)}</div>`:''}</div></article>`).join('');container.querySelectorAll('.edit-button').forEach(button=>button.addEventListener('click',()=>{const row=Number(button.dataset.row);const entry=(pageData.allEntries||[]).find(item=>Number(item.rowNumber)===row);if(entry)beginEdit(entry)}))}
+    function renderPageData(data){pageData=data;setSelectOptions(document.getElementById('procedure'),data.procedureOptions,'— Select procedure —');setSelectOptions(document.getElementById('maName'),data.maOptions,'— Select MA on-call —');setSelectOptions(document.getElementById('moName'),data.moOptions,'— Select MO (optional) —');setSelectOptions(document.getElementById('complication'),data.complicationOptions,'— No complication / select —');document.getElementById('todayCount').textContent=data.todayCount;document.getElementById('yesterdayCount').textContent=data.yesterdayCount;document.getElementById('todayDate').textContent=prettyDate(data.today);document.getElementById('yesterdayDate').textContent=prettyDate(data.yesterday);document.getElementById('todayHistoryDate').textContent=prettyDate(data.today);document.getElementById('yesterdayHistoryDate').textContent=prettyDate(data.yesterday);document.getElementById('todayHistoryCount').textContent=data.todayCount+(data.todayCount===1?' entry':' entries');document.getElementById('yesterdayHistoryCount').textContent=data.yesterdayCount+(data.yesterdayCount===1?' entry':' entries');document.getElementById('monthPicker').value=data.currentMonth||localDateInputValue().slice(0,7);populateYears();populateFilterValues();renderHistory('todayHistory',data.todayEntries);renderHistory('yesterdayHistory',data.yesterdayEntries);renderChart();renderActivityCalendar();runHistorySearch()}
+    // Activity explorer uses the already-loaded allEntries dataset; no additional backend calls.
+    let activityMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+    let selectedActivityDate='';
+    function activityDateKey(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+    function renderActivityResults(entries,title,note){
+      const box=document.getElementById('activityResults');
+      document.getElementById('activityResultsTitle').textContent=title;
+      document.getElementById('activityResultsCount').textContent=String(entries.length);
+      document.getElementById('activityFilterNote').textContent=note||'';
+      if(!entries.length){box.innerHTML='<div class="activity-empty">No matching on-call records.</div>';return;}
+      box.innerHTML=entries.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||Number(b.rowNumber)-Number(a.rowNumber)).map(e=>'<article class="activity-entry"><strong>'+escapeHtml(e.procedure||'Procedure not recorded')+'</strong><small>'+escapeHtml(e.dateDisplay||prettyDate(e.date))+' · WCH: '+escapeHtml(e.wch||'—')+'<br>MA: '+escapeHtml(e.maName||'—')+' · MO: '+escapeHtml(e.moName||'—')+(e.complication?'<br>Complication: '+escapeHtml(e.complication):'')+'</small><button class="edit-button" type="button" data-activity-row="'+Number(e.rowNumber)+'">EDIT RECORD</button></article>').join('');
+      box.querySelectorAll('[data-activity-row]').forEach(btn=>btn.addEventListener('click',()=>{const row=Number(btn.dataset.activityRow);const entry=(pageData.allEntries||[]).find(x=>Number(x.rowNumber)===row);if(entry)beginEdit(entry);}));
+    }
+    // Roster assignments are independent of procedure records, so names appear
+    // on every calendar day, including days with zero cases.
+    const activityRosterCache={};
+    let activityRosterRequestToken=0;
+    function loadActivityRoster(year,monthIndex){
+      const monthNumber=monthIndex+1;
+      const cacheKey=year+'-'+String(monthNumber).padStart(2,'0');
+      if(activityRosterCache[cacheKey])return;
+      // Existing roster endpoints read the current calendar year only.
+      if(year!==new Date().getFullYear())return;
+      const token=++activityRosterRequestToken;
+      let maData=null,moData=null,failed=false;
+      const finish=()=>{
+        if(failed||!maData||!moData)return;
+        const byDay={};
+        (maData.days||[]).forEach(item=>{byDay[String(item.day)]={maName:String(item.maName||'').trim(),moName:''};});
+        (moData.days||[]).forEach(item=>{const day=String(item.day);if(!byDay[day])byDay[day]={maName:'',moName:''};byDay[day].moName=String(item.moName||'').trim();});
+        activityRosterCache[cacheKey]=byDay;
+        if(token===activityRosterRequestToken&&activityMonth.getFullYear()===year&&activityMonth.getMonth()===monthIndex)renderActivityCalendar();
+      };
+      google.script.run.withSuccessHandler(data=>{maData=data;finish();}).withFailureHandler(()=>{failed=true;}).getOnCallRosterMonth(monthNumber);
+      google.script.run.withSuccessHandler(data=>{moData=data;finish();}).withFailureHandler(()=>{failed=true;}).getOnCallMORosterMonth(monthNumber);
+    }
+    function renderActivityCalendar(){
+      const y=activityMonth.getFullYear(),m=activityMonth.getMonth();
+      document.getElementById('activityMonthLabel').textContent=activityMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+      const entriesByDate={};
+      (pageData?.allEntries||[]).forEach(e=>{
+        if(!e.date||e.date.slice(0,7)!==activityDateKey(y,m,1).slice(0,7))return;
+        (entriesByDate[e.date]||(entriesByDate[e.date]=[])).push(e);
+      });
+      const roster=activityRosterCache[y+'-'+String(m+1).padStart(2,'0')]||{};
+      const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),today=localDateInputValue();
+      const host=document.getElementById('activityCalendar');
+      const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      host.innerHTML=names.map(n=>'<div class="calendar-weekday">'+n+'</div>').join('');
+      for(let i=0;i<first;i++)host.insertAdjacentHTML('beforeend','<button class="calendar-day" disabled aria-hidden="true"></button>');
+      for(let d=1;d<=days;d++){
+        const key=activityDateKey(y,m,d),dayEntries=entriesByDate[key]||[],count=dayEntries.length;
+        const assignment=roster[String(d)]||{};
+        const maName=String(assignment.maName||'').trim(),moName=String(assignment.moName||'').trim();
+        const staffHtml='<span class="day-staff">'+(maName?'<span title="MA: '+escapeHtml(maName)+'">MA: '+escapeHtml(maName)+'</span>':'<span class="unassigned">MA: —</span>')+(moName?'<span title="MO: '+escapeHtml(moName)+'">MO: '+escapeHtml(moName)+'</span>':'<span class="unassigned">MO: —</span>')+'</span>';
+        const b=document.createElement('button');b.type='button';b.className='calendar-day has-staff'+(key===selectedActivityDate?' selected':'')+(key===today?' today':'');
+        b.innerHTML='<span class="day-num">'+d+'</span>'+staffHtml+'<span class="day-count">'+(count?count+' record'+(count===1?'':'s'):'0 cases')+'</span>';
+        b.setAttribute('aria-label',prettyDate(key)+', '+count+' records, MA '+(maName||'unassigned')+', MO '+(moName||'unassigned'));b.addEventListener('click',()=>{selectedActivityDate=key;document.getElementById('historySearch').value='';renderActivityCalendar();const matches=(pageData.allEntries||[]).filter(e=>e.date===key);renderActivityResults(matches,prettyDate(key), 'Records saved for this shift-start date.');document.getElementById('calendarSelectionNote').textContent=prettyDate(key)+' · '+matches.length+' record'+(matches.length===1?'':'s');});host.appendChild(b);
+      }
+      if(!selectedActivityDate)document.getElementById('calendarSelectionNote').textContent='Select a date to view its records in the results panel.';
+      loadActivityRoster(y,m);
+    }
+    function runHistorySearch(){
+      const q=document.getElementById('historySearch').value.trim().toLowerCase();
+      if(!q){document.getElementById('searchResultCount').textContent='Search all loaded records';if(selectedActivityDate){const matches=(pageData.allEntries||[]).filter(e=>e.date===selectedActivityDate);renderActivityResults(matches,prettyDate(selectedActivityDate),'Records saved for this shift-start date.');}else{renderActivityResults([], 'Selected date / search results','Choose a calendar date or enter a search term.');}return;}
+      selectedActivityDate='';renderActivityCalendar();
+      const all=pageData.allEntries||[];const matches=all.filter(e=>[e.date,e.dateDisplay,e.procedure,e.maName,e.moName,e.wch,e.complication,e.rowNumber].some(v=>String(v||'').toLowerCase().includes(q)));
+      document.getElementById('searchResultCount').textContent=matches.length+' match'+(matches.length===1?'':'es')+' of '+all.length;
+      renderActivityResults(matches,'Search results','Showing matches across all records currently loaded by the page.');
+    }
+    document.getElementById('historySearch').addEventListener('input',runHistorySearch);
+    document.getElementById('activityPrevMonth').addEventListener('click',()=>{activityMonth.setMonth(activityMonth.getMonth()-1);renderActivityCalendar();});
+    document.getElementById('activityNextMonth').addEventListener('click',()=>{activityMonth.setMonth(activityMonth.getMonth()+1);renderActivityCalendar();});
+    document.getElementById('activityToday').addEventListener('click',()=>{const now=new Date();activityMonth=new Date(now.getFullYear(),now.getMonth(),1);selectedActivityDate=localDateInputValue();renderActivityCalendar();const matches=(pageData?.allEntries||[]).filter(e=>e.date===selectedActivityDate);renderActivityResults(matches,'Today · '+prettyDate(selectedActivityDate),'Records saved for today’s shift-start date.');document.getElementById('calendarSelectionNote').textContent=prettyDate(selectedActivityDate)+' · '+matches.length+' record'+(matches.length===1?'':'s');});
+
+    function populateYears(){const select=document.getElementById('yearPicker');const years=new Set((pageData.allEntries||[]).map(e=>e.date&&Number(e.date.slice(0,4))).filter(Boolean));years.add(Number((pageData.currentYear)||new Date().getFullYear()));const current=select.value;select.innerHTML='';[...years].sort((a,b)=>b-a).forEach(y=>{const op=document.createElement('option');op.value=String(y);op.textContent=String(y);select.appendChild(op)});select.value=years.has(Number(current))?current:String(pageData.currentYear||new Date().getFullYear())}
+    function loadPageData(){google.script.run.withSuccessHandler(renderPageData).withFailureHandler(error=>{showStatus('Unable to load dropdowns/history: '+(error&&error.message?error.message:String(error)),'error');document.getElementById('todayHistory').innerHTML='<div class="empty">History could not be loaded.</div>';document.getElementById('yesterdayHistory').innerHTML='<div class="empty">History could not be loaded.</div>'}).getOnCallPageData()}
+
+    let maRosterRequestToken=0;
+    function refreshMAFromRoster(dateValue, preserveSaved=false){
+      const maSelect=document.getElementById('maName');
+      const hint=document.getElementById('maRosterHint');
+      const token=++maRosterRequestToken;
+      if(!dateValue){
+        maSelect.value='';
+        updateSelectLook(maSelect);
+        hint.textContent='Choose a shift date to load the rostered MA.';
+        return;
+      }
+      maSelect.value='';
+      updateSelectLook(maSelect);
+      hint.textContent='Looking up the assigned MA…';
+      google.script.run.withSuccessHandler(result=>{
+        if(token!==maRosterRequestToken)return;
+        if(result.maName){
+          ensureSelectValue(maSelect,result.maName);
+          maSelect.value=result.maName;
+          hint.textContent=result.message;
+        }else{
+          maSelect.value='';
+          hint.textContent='No MA assigned for this date. Update the MA On-Call Roster overlay first.';
+        }
+        updateSelectLook(maSelect);
+      }).withFailureHandler(error=>{
+        if(token!==maRosterRequestToken)return;
+        hint.textContent='Could not load roster: '+(error&&error.message?error.message:String(error));
+      }).getOnCallRosterMAForDate(dateValue);
+    }
+    dateInput.addEventListener('change',()=>{refreshMAFromRoster(dateInput.value);refreshMOFromRoster(dateInput.value)});
+
+
+    let moRosterRequestToken=0;
+    function refreshMOFromRoster(dateValue){
+      const moSelect=document.getElementById('moName');
+      const hint=document.getElementById('moRosterHint');
+      const token=++moRosterRequestToken;
+      if(!dateValue){moSelect.value='';updateSelectLook(moSelect);hint.textContent='Choose a shift date to load the rostered MO.';return;}
+      moSelect.value='';
+      updateSelectLook(moSelect);
+      hint.textContent='Looking up the assigned MO…';
+      google.script.run.withSuccessHandler(result=>{
+        if(token!==moRosterRequestToken)return;
+        if(result.moName){ensureSelectValue(moSelect,result.moName);moSelect.value=result.moName;hint.textContent=result.message;}
+        else{moSelect.value='';hint.textContent='No MO assigned for this date. Update the MO On-Call Roster overlay first.';}
+        updateSelectLook(moSelect);
+      }).withFailureHandler(error=>{
+        if(token!==moRosterRequestToken)return;
+        hint.textContent='Could not load MO roster: '+(error&&error.message?error.message:String(error));
+      }).getOnCallRosterMOForDate(dateValue);
+    }
+
+    // Pending multi-entry queue. Each item stores its own complete set of fields.
+    const procedureQueue=[];
+    const procedureSelect=document.getElementById('procedure');
+    const addProcedureButton=document.getElementById('addProcedureButton');
+    const queueCard=document.getElementById('procedureQueueCard');
+    const queueList=document.getElementById('procedureQueueList');
+    const queueCount=document.getElementById('queueCount');
+    let editingQueueIndex=null;
+    let queueReturnDefaults=null;
+
+    function currentOnCallPayload(){return {date:dateInput.value,procedure:procedureSelect.value.trim(),maName:document.getElementById('maName').value.trim(),moName:document.getElementById('moName').value.trim(),wch:wchInput.value.trim(),complication:document.getElementById('complication').value.trim()}}
+    function setOnCallPayload(item){dateInput.value=item.date||'';ensureSelectValue(procedureSelect,item.procedure);refreshMAFromRoster(dateInput.value);refreshMOFromRoster(dateInput.value);wchInput.value=String(item.wch||'').replace(/^WCH/i,'').replace(/\D/g,'').slice(0,7);document.getElementById('complication').value=item.complication||'';}
+    function restoreQueueDefaults(){const d=queueReturnDefaults||{};dateInput.value=d.date||localDateInputValue();refreshMAFromRoster(dateInput.value);refreshMOFromRoster(dateInput.value);procedureSelect.value='';updateSelectLook(procedureSelect);wchInput.value='';document.getElementById('complication').value='';}
+
+    function renderProcedureQueue(){
+      queueCard.hidden=procedureQueue.length===0;
+      queueCount.textContent=procedureQueue.length+' entr'+(procedureQueue.length===1?'y':'ies');
+      queueList.innerHTML=procedureQueue.map((item,index)=>
+        '<div class="queue-item"><div class="queue-item-name"><strong>'+(index+1)+'. '+escapeHtml(item.procedure)+'</strong><br><span>'+escapeHtml(prettyDate(item.date))+' · MA: '+escapeHtml(item.maName)+' · MO: '+escapeHtml(item.moName||'—')+'</span><br><span>WCH: '+escapeHtml(item.wch||'—')+' · Complication: '+escapeHtml(item.complication||'—')+'</span></div><div class="queue-item-actions"><button type="button" class="queue-remove" data-edit-procedure="'+index+'">Edit</button><button type="button" class="queue-remove" data-remove-procedure="'+index+'">Remove</button></div></div>'
+      ).join('');
+      queueList.querySelectorAll('[data-edit-procedure]').forEach(button=>button.addEventListener('click',()=>editQueuedProcedure(Number(button.dataset.editProcedure))));
+      queueList.querySelectorAll('[data-remove-procedure]').forEach(button=>button.addEventListener('click',()=>{
+        const index=Number(button.dataset.removeProcedure);
+        procedureQueue.splice(index,1);
+        if(editingQueueIndex===index)cancelQueuedProcedureEdit();
+        else if(editingQueueIndex!==null&&editingQueueIndex>index)editingQueueIndex--;
+        renderProcedureQueue();
+      }));
+      procedureSelect.required=procedureQueue.length===0||editingQueueIndex!==null;
+      addProcedureButton.textContent=editingQueueIndex===null?'＋ Add':'Update queued entry';
+      submitButton.textContent=procedureQueue.length?'SUBMIT '+procedureQueue.length+' '+(procedureQueue.length===1?'ENTRY':'ENTRIES')+' ↗':'SUBMIT ENTRY ↗';
+      submitButton.disabled=editingQueueIndex!==null;
+      cancelEditButton.hidden=editingQueueIndex===null&&editingRow===null;
+      if(editingRow!==null){addProcedureButton.hidden=true;queueCard.hidden=true;}
+      else addProcedureButton.hidden=false;
+    }
+
+    function editQueuedProcedure(index){
+      if(editingRow!==null)return;
+      const item=procedureQueue[index];if(!item)return;
+      if(editingQueueIndex===null)queueReturnDefaults={date:dateInput.value,maName:document.getElementById('maName').value,moName:document.getElementById('moName').value};
+      editingQueueIndex=index;setOnCallPayload(item);
+      document.getElementById('formHeading').textContent='Edit Pending Procedure';
+      document.getElementById('formSubheading').textContent='Changes apply only to this queued record until you submit the list.';
+      cancelEditButton.hidden=false;renderProcedureQueue();clearStatus();
+      document.getElementById('formCard').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    function cancelQueuedProcedureEdit(){
+      editingQueueIndex=null;restoreQueueDefaults();queueReturnDefaults=null;
+      document.getElementById('formHeading').textContent='Procedure Details';
+      document.getElementById('formSubheading').textContent='Add several procedures, then submit them together.';
+      cancelEditButton.hidden=true;renderProcedureQueue();clearStatus();
+    }
+
+    function beginEdit(entry){
+      if(procedureQueue.length){showStatus('Submit or remove the pending procedures before editing a saved entry.','error');return;}
+      editingRow=Number(entry.rowNumber);dateInput.value=entry.date||'';ensureSelectValue(procedureSelect,entry.procedure);ensureSelectValue(document.getElementById('maName'),entry.maName);refreshMAFromRoster(dateInput.value);refreshMOFromRoster(dateInput.value);ensureSelectValue(document.getElementById('moName'),entry.moName);wchInput.value=String(entry.wch||'').replace(/^WCH/i,'').replace(/\D/g,'').slice(0,7);document.getElementById('complication').value=entry.complication||'';document.getElementById('formHeading').textContent='Edit On-call Entry';document.getElementById('formSubheading').textContent='Editing row '+editingRow+'. Saving updates this entry without inserting a new row.';submitButton.textContent='UPDATE ON-CALL ENTRY ✓';submitButton.disabled=false;addProcedureButton.hidden=true;queueCard.hidden=true;cancelEditButton.hidden=false;clearStatus();document.getElementById('formCard').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    function resetFormForNewEntry(){
+      editingRow=null;editingQueueIndex=null;queueReturnDefaults=null;procedureQueue.splice(0,procedureQueue.length);form.reset();dateInput.value=localDateInputValue();refreshMAFromRoster(dateInput.value);refreshMOFromRoster(dateInput.value);document.getElementById('formHeading').textContent='Procedure Details';document.getElementById('formSubheading').textContent='Add several procedures, then submit them together.';submitButton.textContent='SUBMIT ENTRY ↗';submitButton.disabled=false;cancelEditButton.hidden=true;document.querySelectorAll('#oncallForm select').forEach(updateSelectLook);renderProcedureQueue();clearStatus();
+    }
+
+    cancelEditButton.addEventListener('click',()=>{
+      if(editingQueueIndex!==null){cancelQueuedProcedureEdit();return;}
+      resetFormForNewEntry();
+    });
+
+    addProcedureButton.addEventListener('click',()=>{
+      if(editingRow!==null)return;
+      if(!form.reportValidity())return;
+      if(!procedureSelect.value.trim()){showStatus('Select a procedure before adding this record.','error');procedureSelect.focus();return;}
+      const item=currentOnCallPayload();
+      if(editingQueueIndex===null){const duplicate=(pageData?.allEntries||[]).find(e=>e.date===item.date&&String(e.procedure||'')===String(item.procedure||'')&&String(e.wch||'')===String(item.wch||''));if(duplicate&&!window.confirm('Possible duplicate detected.\nA saved record has the same shift date, procedure and WCH number (row '+duplicate.rowNumber+').\n\nAdd this record anyway?'))return;}
+      if(editingQueueIndex!==null){procedureQueue[editingQueueIndex]=item;editingQueueIndex=null;queueReturnDefaults=null;restoreQueueDefaults();document.getElementById('formHeading').textContent='Procedure Details';document.getElementById('formSubheading').textContent='Add several procedures, then submit them together.';cancelEditButton.hidden=true;showStatus('Queued procedure updated.','success');}
+      else{procedureQueue.push(item);procedureSelect.value='';updateSelectLook(procedureSelect);wchInput.value='';document.getElementById('complication').value='';showStatus('Added '+item.procedure+'. Date and on-call staff remain as defaults for the next entry.','success');}
+      renderProcedureQueue();
+    });
+
+    function submitProcedureQueue(){
+      if(!procedureQueue.length||editingQueueIndex!==null)return;
+      const entries=procedureQueue.map(item=>({...item}));
+      const complications=entries.filter(item=>item.complication).length;
+      const missingWch=entries.filter(item=>!item.wch).length;
+      const preview='Ready to submit '+entries.length+' procedure'+(entries.length===1?'':'s')+'.\n\n'+entries.map((item,i)=>(i+1)+'. '+item.procedure+' · '+prettyDate(item.date)).join('\n')+'\n\nRecords with complications: '+complications+'\nRecords without WCH number: '+missingWch+'\n\nContinue?';
+      if(!window.confirm(preview))return;
+      submitButton.disabled=true;addProcedureButton.disabled=true;cancelEditButton.disabled=true;submitButton.textContent='SUBMITTING '+entries.length+'…';clearStatus();
+      google.script.run.withSuccessHandler(result=>{
+        const count=entries.length;resetFormForNewEntry();submitButton.disabled=true;submitButton.textContent='REFRESHING…';
+        google.script.run.withSuccessHandler(data=>{renderPageData(data);submitButton.disabled=false;addProcedureButton.disabled=false;cancelEditButton.disabled=false;submitButton.textContent='SUBMIT ENTRY ↗';showStatus((result&&result.message)||('Successfully submitted '+count+' entries.'),'success');})
+          .withFailureHandler(error=>{submitButton.disabled=false;addProcedureButton.disabled=false;cancelEditButton.disabled=false;submitButton.textContent='SUBMIT ENTRY ↗';showStatus('Entries were saved, but history could not refresh: '+(error&&error.message?error.message:String(error)),'error');}).getOnCallPageData();
+      }).withFailureHandler(error=>{
+        submitButton.disabled=false;addProcedureButton.disabled=false;cancelEditButton.disabled=false;submitButton.textContent='SUBMIT '+procedureQueue.length+' '+(procedureQueue.length===1?'ENTRY':'ENTRIES')+' ↗';showStatus('Unable to save the procedure batch. Your list has been kept. Error: '+(error&&error.message?error.message:String(error)),'error');
+      }).submitOnCallForms(entries);
+    }
+
+    renderProcedureQueue();
+    form.addEventListener('submit',event=>{
+      if(editingRow===null&&procedureQueue.length){event.preventDefault();event.stopImmediatePropagation();submitProcedureQueue();}
+    },true);
+
+    form.addEventListener('submit',event=>{event.preventDefault();if(editingRow===null)return;if(!form.reportValidity())return;const payload=currentOnCallPayload();const wasEditing=true,rowToUpdate=editingRow;if(!window.confirm('Update the saved on-call record?\n\n'+payload.procedure+'\n'+prettyDate(payload.date)+'\nWCH: '+(payload.wch||'—')+'\n\nContinue?'))return;submitButton.disabled=true;cancelEditButton.disabled=true;submitButton.textContent='UPDATING ENTRY…';clearStatus();const runner=google.script.run.withSuccessHandler(result=>{resetFormForNewEntry();submitButton.disabled=true;submitButton.textContent='REFRESHING…';cancelEditButton.disabled=false;google.script.run.withSuccessHandler(data=>{renderPageData(data);submitButton.disabled=false;submitButton.textContent='SUBMIT ENTRY ↗';showStatus((result&&result.message)||'Entry updated successfully.','success');}).withFailureHandler(error=>{submitButton.disabled=false;submitButton.textContent='SUBMIT ENTRY ↗';showStatus('Entry was updated, but history could not refresh: '+(error&&error.message?error.message:String(error)),'error');}).getOnCallPageData();}).withFailureHandler(error=>{showStatus('Unable to update entry: '+(error&&error.message?error.message:String(error)),'error');submitButton.disabled=false;cancelEditButton.disabled=false;submitButton.textContent='UPDATE ON-CALL ENTRY ✓';});runner.updateOnCallForm(rowToUpdate,payload);});
+
+    document.querySelectorAll('[data-period]').forEach(button=>button.addEventListener('click',()=>{currentPeriod=button.dataset.period;document.querySelectorAll('[data-period]').forEach(b=>b.classList.toggle('active',b===button));document.getElementById('monthControl').style.display=currentPeriod==='yearly'?'none':'block';document.getElementById('yearControl').style.display=currentPeriod==='monthly'?'block':'none';renderChart()}));
+    ['monthPicker','yearPicker','filterValue'].forEach(id=>document.getElementById(id).addEventListener('change',renderChart));
+    document.getElementById('groupBy').addEventListener('change',()=>{populateFilterValues();renderChart()});
+    function populateFilterValues(){
+      const field=document.getElementById('groupBy').value;
+      const select=document.getElementById('filterValue');
+      const previous=select.value;
+      const entries=(pageData&&pageData.allEntries)||[];
+      const unique=[...new Set(entries.map(e=>String(e[field]||'').trim()).filter(Boolean))];
+      unique.sort((a,b)=>field==='date'?b.localeCompare(a):a.localeCompare(b));
+      select.innerHTML='<option value="">All values</option>'+unique.map(value=>'<option value="'+escapeHtml(value)+'">'+escapeHtml(field==='date'?prettyDate(value):value)+'</option>').join('');
+      if(unique.includes(previous))select.value=previous;
+      updateSelectLook(select);
+    }
+    function getFilteredEntries(){const all=(pageData&&pageData.allEntries)||[];const field=document.getElementById('groupBy').value;const query=document.getElementById('filterValue').value.trim().toLocaleLowerCase();const month=document.getElementById('monthPicker').value;const year=Number(document.getElementById('yearPicker').value||new Date().getFullYear());return all.filter(e=>{if(!e.date)return false;if(currentPeriod==='daily'&&month&&e.date.slice(0,7)!==month)return false;if(currentPeriod==='monthly'&&Number(e.date.slice(0,4))!==year)return false;if(currentPeriod==='yearly'&&query&&field==='date'&&!e.date.toLocaleLowerCase().includes(query))return false;if(query&&field!=='date'&&!String(e[field]||'').toLocaleLowerCase().includes(query))return false;if(query&&field==='date'&&currentPeriod!=='yearly'&&!e.date.toLocaleLowerCase().includes(query))return false;return true})}
+    function makeChartData(entries){let labels=[],values=[],title='',foot='';const month=document.getElementById('monthPicker').value;const year=Number(document.getElementById('yearPicker').value||new Date().getFullYear());const field=document.getElementById('groupBy').value;
+      if(currentPeriod==='daily'){const [yy,mm]=(month||localDateInputValue().slice(0,7)).split('-').map(Number);const days=new Date(yy,mm,0).getDate();labels=Array.from({length:days},(_,i)=>String(i+1));values=labels.map(day=>entries.filter(e=>e.date===`${yy}-${String(mm).padStart(2,'0')}-${String(Number(day)).padStart(2,'0')}`).length);title='Daily Summary';foot=new Date(yy,mm-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})}
+      else if(currentPeriod==='monthly'){labels=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];values=labels.map((_,i)=>entries.filter(e=>Number(e.date.slice(5,7))===i+1).length);title='Monthly Summary';foot='Calendar months in '+year}
+      else{const years=[...new Set(((pageData&&pageData.allEntries)||[]).map(e=>e.date&&Number(e.date.slice(0,4))).filter(Boolean))].sort((a,b)=>a-b);if(!years.length)years.push(year);labels=years.map(String);values=labels.map(y=>entries.filter(e=>e.date.slice(0,4)===y).length);title='Yearly Summary';foot='Annual totals across all available years'}
+      if(field!=='date'){title+=' by '+({procedure:'Procedure',maName:'MA',moName:'MO'}[field]||field);const groups=new Map();entries.forEach(e=>{const key=String(e[field]||'Not recorded').trim()||'Not recorded';groups.set(key,(groups.get(key)||0)+1)});const sorted=[...groups.entries()].sort((a,b)=>b[1]-a[1]).slice(0,12);labels=sorted.map(x=>x[0]);values=sorted.map(x=>x[1]);foot='Top '+labels.length+' categories by entry count'}
+      return{labels,values,title,foot}}
+    function drawBarChart(labels,values){const canvas=document.getElementById('summaryChart'),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=Math.max(1,Math.floor(rect.width*dpr));canvas.height=Math.max(1,Math.floor(rect.height*dpr));const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const w=rect.width,h=rect.height;ctx.clearRect(0,0,w,h);const left=30,right=8,top=14,bottom=34,plotW=w-left-right,plotH=h-top-bottom;const max=Math.max(1,...values);ctx.font='10px system-ui';ctx.textBaseline='middle';for(let i=0;i<=4;i++){const y=top+plotH-(plotH*i/4);ctx.strokeStyle='#242a35';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.fillStyle='#7d8798';ctx.textAlign='right';ctx.fillText(String(Math.round(max*i/4)),left-6,y)}if(!labels.length){ctx.fillStyle='#7d8798';ctx.textAlign='center';ctx.fillText('No records match this filter',w/2,h/2);return}const step=plotW/labels.length,barW=Math.max(2,Math.min(24,step*.62));values.forEach((value,i)=>{const bh=plotH*(value/max),x=left+i*step+(step-barW)/2,y=top+plotH-bh;const grad=ctx.createLinearGradient(0,y,0,top+plotH);grad.addColorStop(0,'#fb6666');grad.addColorStop(1,'#991b1b');ctx.fillStyle=grad;ctx.beginPath();const r=Math.min(4,barW/2);ctx.roundRect(x,y,barW,Math.max(0,bh),[r,r,0,0]);ctx.fill();if(labels.length<=14){ctx.fillStyle='#c0c7d4';ctx.textAlign='center';const label=String(labels[i]);ctx.fillText(label.length>9?label.slice(0,8)+'…':label,x+barW/2,top+plotH+13)}else if(i%Math.ceil(labels.length/10)===0){ctx.fillStyle='#c0c7d4';ctx.textAlign='center';ctx.fillText(String(labels[i]),x+barW/2,top+plotH+13)}})}
+
+    function renderWorkload(entries){
+      [['maName','maWorkload','maWorkloadTotal'],['moName','moWorkload','moWorkloadTotal']].forEach(([field,listId,totalId])=>{
+        const totals=new Map();
+        entries.forEach(entry=>{
+          const name=String(entry[field]||'').trim();
+          if(name)totals.set(name,(totals.get(name)||0)+1);
+        });
+        const sorted=[...totals].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+        const total=sorted.reduce((sum,item)=>sum+item[1],0);
+        document.getElementById(totalId).textContent=total+' procedures';
+        const target=document.getElementById(listId);
+        if(!sorted.length){target.innerHTML='<div class="workload-empty">No assigned staff in this selection.</div>';return;}
+        const max=sorted[0][1]||1;
+        target.innerHTML=sorted.map(([name,count])=>'<div class="workload-row"><span class="workload-name" title="'+escapeHtml(name)+'">'+escapeHtml(name)+'</span><span class="workload-count">'+count+'</span><div class="workload-track"><div class="workload-fill" style="width:'+Math.max(2,100*count/max)+'%"></div></div></div>').join('');
+      });
+    }
+    function renderChart(){if(!pageData)return;const entries=getFilteredEntries(),data=makeChartData(entries);renderWorkload(entries);document.getElementById('chartTitle').textContent=data.title;document.getElementById('chartSubtitle').textContent=currentPeriod==='daily'?'Entries per day for the selected month.':currentPeriod==='monthly'?'Entries per month for the selected year.':'Entries per year across the available history.';document.getElementById('metricTotal').textContent=entries.length;document.getElementById('metricProcedures').textContent=new Set(entries.map(e=>e.procedure).filter(Boolean)).size;document.getElementById('metricDates').textContent=new Set(entries.map(e=>e.date).filter(Boolean)).size;document.getElementById('chartFootLeft').textContent=data.foot;document.getElementById('chartFootRight').textContent='Filter: '+document.getElementById('groupBy').selectedOptions[0].text;drawBarChart(data.labels,data.values)}
+
+    // MA On-Call Roster overlay
+    const rosterOverlay=document.getElementById('rosterOverlay');
+    const rosterMonthSelect=document.getElementById('rosterMonth');
+    const rosterDays=document.getElementById('rosterDays');
+    const rosterStatus=document.getElementById('rosterStatus');
+    const rosterSaveButton=document.getElementById('saveRosterButton');
+    let rosterLoadedMonth=null;
+    let rosterOriginal={};
+    let rosterLoading=false;
+    let activeRosterType="MA";
+
+    function setRosterStatus(message,type=''){
+      rosterStatus.textContent=message;
+      rosterStatus.className='roster-status'+(type?' '+type:'');
+    }
+    function openRoster(type="MA"){
+      activeRosterType=type;
+      document.getElementById("rosterTitle").textContent=type+" On-Call Roster";
+      document.getElementById("rosterDescription").textContent="Edit daily "+type+" assignments in the existing ONCALL 1 calendar. Changes are saved to the selected month.";
+      rosterOverlay.classList.add('open');
+      document.body.style.overflow='hidden';
+      const now=new Date();
+      rosterMonthSelect.value=String(now.getMonth()+1);
+      loadRosterMonth(Number(rosterMonthSelect.value));
+      document.getElementById('closeRosterButton').focus();
+    }
+    function closeRoster(){
+      rosterOverlay.classList.remove('open');
+      document.body.style.overflow='';
+      document.getElementById(activeRosterType==="MO"?"openMORosterButton":"openRosterButton").focus();
+    }
+    function renderRosterMonth(data){
+      rosterLoading=false;
+      rosterLoadedMonth=Number(data.month);
+      rosterOriginal={};
+      rosterMonthSelect.value=String(data.month);
+      document.getElementById('rosterMonthNote').textContent=data.days.length+' days · '+data.year;
+      const options=(activeRosterType==="MO"?(data.moOptions||[]):(data.maOptions||[]));
+      data.days.forEach(item=>{rosterOriginal[String(item.day)]=String(activeRosterType==="MO"?(item.moName||""):(item.maName||""))});
+      rosterDays.innerHTML=data.days.map(item=>{
+        const current=String(activeRosterType==="MO"?(item.moName||""):(item.maName||""));
+        const opts='<option value="">— Unassigned —</option>'+options.map(name=>'<option value="'+escapeHtml(name)+'"'+(name===current?' selected':'')+'>'+escapeHtml(name)+'</option>').join('');
+        return '<label class="roster-day" data-roster-day="'+item.day+'"><span class="roster-day-label">'+escapeHtml(item.label||String(item.day))+'<small>Day '+item.day+'</small></span><select data-day="'+item.day+'" aria-label="'+activeRosterType+' on-call for '+escapeHtml(item.label||String(item.day))+'">'+opts+'</select></label>';
+      }).join('');
+      rosterDays.querySelectorAll('select').forEach(select=>{
+        updateSelectLook(select);
+        select.addEventListener('change',()=>{
+          updateSelectLook(select);
+          const day=select.dataset.day;
+          const changed=select.value!==String(rosterOriginal[day]||'');
+          select.closest('.roster-day').classList.toggle('changed',changed);
+          setRosterStatus(changed?'Unsaved changes. Save to update ONCALL 1.':'No unsaved changes.');
+        });
+      });
+      setRosterStatus('Roster loaded. Edit any assignment, then save changes.');
+    }
+    function loadRosterMonth(month){
+      rosterLoading=true;
+      rosterSaveButton.disabled=true;
+      rosterDays.innerHTML='<div class="loading">Loading '+escapeHtml(rosterMonthSelect.selectedOptions[0].text)+' roster…</div>';
+      setRosterStatus('Loading roster…');
+      const runner=google.script.run.withSuccessHandler(data=>{
+        rosterSaveButton.disabled=false;
+        renderRosterMonth(data);
+      }).withFailureHandler(error=>{
+        rosterLoading=false;rosterSaveButton.disabled=false;
+        rosterDays.innerHTML='<div class="empty">Unable to load the roster.</div>';
+        setRosterStatus('Unable to load roster: '+(error&&error.message?error.message:String(error)),'error');
+      });
+      if(activeRosterType==="MO") runner.getOnCallMORosterMonth(month); else runner.getOnCallRosterMonth(month);
+    }
+    document.getElementById('openRosterButton').addEventListener('click',()=>openRoster("MA"));
+    document.getElementById('openMORosterButton').addEventListener('click',()=>openRoster("MO"));
+    document.getElementById('closeRosterButton').addEventListener('click',closeRoster);
+    rosterOverlay.addEventListener('click',event=>{if(event.target===rosterOverlay)closeRoster()});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&rosterOverlay.classList.contains('open'))closeRoster()});
+    rosterMonthSelect.addEventListener('change',()=>{
+      const hasChanges=Object.keys(rosterOriginal).some(day=>{
+        const select=rosterDays.querySelector('select[data-day="'+day+'"]');
+        return select&&select.value!==String(rosterOriginal[day]||'');
+      });
+      if(hasChanges&&!window.confirm('Discard unsaved changes and load another month?')){
+        rosterMonthSelect.value=String(rosterLoadedMonth||new Date().getMonth()+1);return;
+      }
+      loadRosterMonth(Number(rosterMonthSelect.value));
+    });
+    document.getElementById('resetRosterButton').addEventListener('click',()=>{
+      if(rosterLoadedMonth)loadRosterMonth(rosterLoadedMonth);
+    });
+    rosterSaveButton.addEventListener('click',()=>{
+      if(rosterLoading||!rosterLoadedMonth)return;
+      const assignments=[];
+      rosterDays.querySelectorAll('select[data-day]').forEach(select=>{
+        const day=Number(select.dataset.day);
+        const maName=select.value;
+        if(maName!==String(rosterOriginal[String(day)]||''))assignments.push(activeRosterType==="MO"?{day,moName:maName}:{day,maName:maName});
+      });
+      if(!assignments.length){setRosterStatus('No changes to save.','success');return;}
+      rosterSaveButton.disabled=true;
+      setRosterStatus('Saving '+assignments.length+' change(s)…');
+      const runner=google.script.run.withSuccessHandler(result=>{
+        rosterSaveButton.disabled=false;
+        assignments.forEach(item=>{rosterOriginal[String(item.day)]=activeRosterType==="MO"?item.moName:item.maName});
+        rosterDays.querySelectorAll('.roster-day').forEach(card=>card.classList.remove('changed'));
+        setRosterStatus((result&&result.message)||'Roster saved successfully.','success');
+      }).withFailureHandler(error=>{
+        rosterSaveButton.disabled=false;
+        setRosterStatus('Unable to save roster: '+(error&&error.message?error.message:String(error)),'error');
+      });
+      if(activeRosterType==="MO") runner.saveOnCallMORosterMonth(rosterLoadedMonth,assignments); else runner.saveOnCallRosterMonth(rosterLoadedMonth,assignments);
+    });
+
+    let chartResizeTimer;window.addEventListener('resize',()=>{clearTimeout(chartResizeTimer);chartResizeTimer=setTimeout(()=>{if(pageData)renderChart()},140)});document.getElementById('monthControl').style.display='block';document.getElementById('yearControl').style.display='none';dateInput.value=localDateInputValue();loadPageData();refreshMAFromRoster(dateInput.value);refreshMOFromRoster(dateInput.value);
+  </script>
+
+<script>
+(function(){
+  const root=document.documentElement,trigger=document.getElementById('themeTrigger'),menu=document.getElementById('themeMenu');
+  if(!trigger||!menu)return;
+  const valid=['dark','light','dark-gold'];
+  function applyTheme(theme){if(!valid.includes(theme))theme='dark';root.dataset.theme=theme;try{localStorage.setItem('klikNikTheme',theme)}catch(e){}menu.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===theme));}
+  function close(){menu.hidden=true;trigger.setAttribute('aria-expanded','false')}
+  trigger.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden;trigger.setAttribute('aria-expanded',String(!menu.hidden))});
+  menu.addEventListener('click',e=>{const b=e.target.closest('[data-theme-choice]');if(!b)return;applyTheme(b.dataset.themeChoice);close()});
+  document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==trigger)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  applyTheme(root.dataset.theme||'dark');
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
