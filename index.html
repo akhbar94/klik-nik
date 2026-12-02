@@ -8,54 +8,46 @@
   <meta name="description" content="KLIK NIK — Pediatric Orthopaedic Census">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="KLIK NIK">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <title>KLIK NIK</title>
   <style>
-    :root { color-scheme: dark; --navy:#10243a; --panel:#172f49; --line:#29465f; --text:#edf5fb; --muted:#a9bdcf; }
-    * { box-sizing:border-box; }
-    html,body { margin:0; width:100%; height:100%; background:var(--navy); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,sans-serif; }
-    body { display:flex; flex-direction:column; overflow:hidden; }
-    header { min-height:54px; padding:9px 14px; display:flex; align-items:center; justify-content:space-between; gap:12px; background:#0b1b2d; border-bottom:1px solid var(--line); }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:750; letter-spacing:.04em; }
-    .mark { width:34px; height:34px; display:grid; place-items:center; border-radius:11px; background:#244c6d; font-size:20px; }
-    .sub { color:var(--muted); font-size:11px; font-weight:500; letter-spacing:0; }
-    #openApp { color:#fff; background:#256b91; border:1px solid #4a91b5; border-radius:10px; padding:8px 11px; font-weight:650; text-decoration:none; font-size:12px; white-space:nowrap; }
-    main { flex:1; min-height:0; position:relative; }
-    iframe { display:block; width:100%; height:100%; border:0; background:#fff; }
-    #status { position:absolute; inset:0; display:grid; place-content:center; text-align:center; padding:24px; background:var(--navy); color:var(--muted); z-index:-1; }
-    @media (display-mode: standalone) { header { min-height:46px; } }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #10243a; color: #edf5fb; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body { min-height: 100vh; display: grid; place-items: center; padding: 24px; text-align: center; }
+    .card { width: min(420px, 100%); padding: 30px 24px; border: 1px solid #29465f; border-radius: 22px; background: #172f49; box-shadow: 0 16px 45px #07132180; }
+    .icon { width: 72px; height: 72px; display: grid; place-items: center; margin: 0 auto 16px; border-radius: 20px; background: #244c6d; font-size: 36px; }
+    h1 { margin: 0; font-size: 24px; }
+    p { margin: 10px 0 22px; color: #b7c9d9; font-size: 14px; line-height: 1.5; }
+    a { display: inline-block; padding: 13px 20px; border-radius: 12px; background: #2879a8; color: white; text-decoration: none; font-weight: 750; }
+    small { display: block; margin-top: 16px; color: #9fb3c6; font-size: 11px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="mark">🧸</div>
-      <div>KLIK NIK<div class="sub">Pediatric Orthopaedic Census</div></div>
-    </div>
-    <a id="openApp" href="https://script.google.com/macros/s/AKfycbxXazvd5XBuWPESd1qh3E46ww8j__Rouw_gpdX-JDbY6AT0QXaOMs5nwNuCpZixMuPl/exec" target="_blank" rel="noopener">Open full screen ↗</a>
-  </header>
-  <main>
-    <div id="status">Opening KLIK NIK…<br><small>If it does not load, use “Open full screen”.</small></div>
-    <iframe
-      id="appFrame"
-      title="KLIK NIK clinical application"
-      src="https://script.google.com/macros/s/AKfycbxXazvd5XBuWPESd1qh3E46ww8j__Rouw_gpdX-JDbY6AT0QXaOMs5nwNuCpZixMuPl/exec"
-      allow="clipboard-read; clipboard-write"
-      referrerpolicy="strict-origin-when-cross-origin">
-    </iframe>
+  <main class="card">
+    <div class="icon" aria-hidden="true">🧸</div>
+    <h1>KLIK NIK</h1>
+    <p>Opening the clinical application…</p>
+    <a id="launch" href="https://script.google.com/macros/s/AKfycbxXazvd5XBuWPESd1qh3E46ww8j__Rouw_gpdX-JDbY6AT0QXaOMs5nwNuCpZixMuPl/exec">Open KLIK NIK</a>
+    <small>If the application does not open automatically, tap the button above.</small>
   </main>
   <script>
-    const frame = document.getElementById('appFrame');
-    frame.addEventListener('load', () => {
-      document.getElementById('status').style.display = 'none';
-    });
+    // Launch the original Apps Script app at the top level.
+    // This avoids embedding Apps Script in a cross-origin iframe.
+    const APP_URL = 'https://script.google.com/macros/s/AKfycbxXazvd5XBuWPESd1qh3E46ww8j__Rouw_gpdX-JDbY6AT0QXaOMs5nwNuCpZixMuPl/exec';
+    const fallback = document.getElementById('launch');
+    fallback.href = APP_URL;
+
+    // Short delay allows the fallback button to render if automatic navigation is blocked.
+    window.setTimeout(() => {
+      window.location.replace(APP_URL);
+    }, 350);
+
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('PWA worker:', err));
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
       });
     }
   </script>
