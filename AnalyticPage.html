@@ -1,0 +1,717 @@
+
+
+
+
+<!DOCTYPE html>
+<html><head><base target="_top"><script>
+(function(){
+  try {
+    var saved = localStorage.getItem('klikNikTheme') || 'dark';
+    if (!['dark','light','dark-gold'].includes(saved)) saved = 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+  } catch(e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Paediatric Orthopaedic Analytics</title>
+<style>
+:root{--ink:#20364d;--muted:#72849a;--blue:#397fd5;--cyan:#38b9c9;--purple:#8b78d8;--green:#36a982;--orange:#e89a45;--red:#d96d72;--bg:#edf3f8;--card:#fff;--line:#e6edf4;--shadow:0 8px 24px rgba(35,65,95,.07)}*{box-sizing:border-box}body{margin:0;padding:14px;background:linear-gradient(140deg,#eaf3fb,#f4f2fa 55%,#f8f5ee);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}.wrap{max-width:1500px;margin:auto}.hero{padding:18px 22px;border-radius:22px;background:linear-gradient(120deg,#173d65,#286d9e 65%,#3c9eaa);color:#fff;box-shadow:var(--shadow)}.hero h1{font-size:clamp(24px,4vw,34px);margin:0 0 7px}.hero p{margin:0;color:#d8eaf8;font-size:13px}.hero-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:17px}.back{border:1px solid #ffffff55;color:#fff;background:#ffffff18;border-radius:30px;padding:9px 15px;cursor:pointer;font-weight:700}.control{display:flex;align-items:center;gap:9px;color:#e5f2fb;font-size:12px;font-weight:700}select,input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);outline:none}#yearSelect{min-width:100px}.status{font-size:11px;color:#d9eaf7}.error{display:none;margin:14px 0;padding:12px;border-radius:12px;background:#fff0ef;color:#a33b3b}.section-title{display:flex;justify-content:space-between;align-items:end;margin:16px 2px 7px;gap:10px}.section-title h2{font-size:17px;margin:0}.section-title span{font-size:11px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.card,.panel{background:var(--card);border:1px solid #fff;border-radius:16px;box-shadow:var(--shadow)}.stat{padding:11px 14px;position:relative;overflow:hidden}.stat:after{content:'';position:absolute;width:65px;height:65px;border-radius:50%;right:-20px;top:-25px;background:var(--tint)}.stat label{display:block;font-size:10px;letter-spacing:.8px;color:var(--muted);font-weight:800}.stat strong{display:block;font-size:25px;margin-top:4px;letter-spacing:-1px}.stat small{color:var(--muted);font-size:10px}.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:9px}.panel{padding:13px;min-width:0}.panel h3{font-size:14px;margin:0 0 4px}.sub{font-size:10px;color:var(--muted);margin-bottom:13px}.chart{height:175px;display:flex;align-items:end;gap:8px;padding:8px 2px 0;border-bottom:1px solid var(--line)}.month{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px}.bar-area{height:138px;width:100%;display:flex;align-items:end;justify-content:center}.bar{width:min(27px,75%);min-height:2px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#48bfd0,#397fd5);position:relative}.bar em{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9px;color:var(--muted)}.month span{font-size:9px;color:var(--muted)}.loc-list,.proc-list{display:flex;flex-direction:column;gap:9px}.loc-row,.proc-row{display:grid;grid-template-columns:80px 1fr 38px;align-items:center;gap:9px;font-size:11px}.proc-row{grid-template-columns:minmax(100px,180px) 1fr 36px}.track{height:9px;border-radius:20px;background:#edf2f7;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#38b9c9,#397fd5)}.loc-row b,.proc-row b{text-align:right;font-size:11px}.comp-summary{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}.mini-chip{background:#f3f7fb;color:#54718c;border:1px solid #e3ebf3;border-radius:9px;padding:6px 9px;font-size:10px;font-weight:700}.comp-list{display:flex;flex-direction:column;gap:6px}.comp-group{border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}.comp-group summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:10px;padding:9px 11px}.comp-group summary::-webkit-details-marker{display:none}.comp-group summary:after{content:'＋';color:var(--blue);font-weight:800;text-align:center}.comp-group[open] summary:after{content:'−'}.comp-type{font-size:11px;font-weight:700;color:var(--ink)}.comp-count{font-size:11px;font-weight:800;color:#b65f4e;background:#fff2ed;border-radius:20px;padding:4px 8px;white-space:nowrap}.comp-group-body{border-top:1px solid var(--line);padding:8px 11px;background:#fbfcfe}.comp-breakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.comp-breakdown-block{min-width:0}.comp-breakdown-block b{display:block;font-size:9px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}.comp-breakdown-block span{display:block;font-size:10px;color:#536a80;line-height:1.5;overflow-wrap:anywhere}.comp-examples{font-size:10px;color:var(--muted);line-height:1.5;margin-top:7px}.procedure-insight{padding:14px 16px}.procedure-insight-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.procedure-insight-head h3{margin:0;font-size:14px}.procedure-insight-head span{font-size:10px;color:var(--muted)}.proc-list{gap:10px}.proc-row{display:grid;grid-template-columns:minmax(110px,190px) 1fr 42px;align-items:center;gap:10px}.proc-name{font-size:11px;font-weight:700;color:#344d65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.proc-track{height:8px;border-radius:20px;background:#edf2f7;overflow:hidden}.proc-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#6ab9c9,#4d86d5)}.proc-value{text-align:right;font-size:11px;font-weight:800;color:#49627a}.proc-foot{font-size:9px;color:var(--muted);margin-top:2px}.proc-item{display:grid;grid-template-columns:minmax(110px,190px) 1fr 42px;align-items:center;gap:10px}.proc-item-main{min-width:0}.proc-item-main .proc-name{display:block}.proc-item-main .proc-foot{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.staff-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.category{padding:9px;border-radius:13px;background:#f7f9fc;border:1px solid var(--line);min-width:0}.category-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.category h4{margin:0;font-size:12px}.cat-total{font-size:19px;font-weight:800}.cat-sub{font-size:9px;color:var(--muted);margin-top:-5px;margin-bottom:7px}.person-detail{border-top:1px solid var(--line);padding:5px 0}.person-detail summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px}.person-detail summary::-webkit-details-marker{display:none}.person-detail summary:after{content:'＋';color:var(--blue);font-weight:800}.person-detail[open] summary:after{content:'−'}.person-name{font-weight:700;overflow-wrap:anywhere}.person-count{white-space:nowrap;color:var(--muted);font-weight:700}.person-body{padding:6px 0 2px}.detail-line{font-size:10px;color:var(--muted);margin:4px 0;line-height:1.45}.detail-label{color:var(--ink);font-weight:700}.proc-detail{border:1px solid var(--line);border-radius:9px;padding:8px;margin-top:7px;background:#fff}.proc-detail-head{display:flex;justify-content:space-between;gap:8px;font-size:10px;font-weight:700}.breakdown{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.breakdown span{font-size:9px;padding:4px 6px;border-radius:6px;background:#edf4fb;color:#47647f}.compact-toggle{border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 10px;margin:5px 0}.compact-toggle summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:700;list-style:none}.compact-toggle summary::-webkit-details-marker{display:none}.compact-toggle summary:after{content:"＋";color:var(--blue);font-weight:800}.compact-toggle[open] summary:after{content:"−"}.compact-toggle .toggle-body{padding:7px 0 2px}.proc-row{margin-top:3px}.proc-extra{font-size:10px;color:var(--muted);line-height:1.5;padding:5px 2px}.comp-item details summary{cursor:pointer;list-style:none}.comp-item details summary::-webkit-details-marker{display:none}.comp-item details summary:after{content:"View breakdown ＋";display:block;color:var(--blue);font-size:9px;font-weight:700;margin-top:5px}.comp-item details[open] summary:after{content:"Hide breakdown −"}.table-tools{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:10px}.table-tools input{min-width:220px;flex:1}.table-wrap{overflow:auto;max-height:480px;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;min-width:850px;font-size:11px}th{position:sticky;top:0;background:#f1f6fa;color:#5f7388;text-align:left;padding:11px;font-size:9px;letter-spacing:.5px}td{padding:10px 11px;border-top:1px solid #edf1f5}tr:hover td{background:#fafcff}.pill{display:inline-block;border-radius:20px;padding:4px 8px;background:#edf5fc;color:#3976ad;font-size:9px;font-weight:700}.empty{color:var(--muted);padding:16px;text-align:center;font-size:11px}.footer{text-align:center;color:#8a9aab;font-size:10px;padding:22px 0 8px}@media(max-width:900px){body{padding:10px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.staff-cats{grid-template-columns:1fr 1fr}}@media(max-width:560px){.comp-breakdown{grid-template-columns:1fr 1fr}.proc-item{grid-template-columns:minmax(95px,130px) 1fr 34px}.proc-insight{padding:11px}body{padding:7px}.hero{padding:19px 16px;border-radius:17px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:24px}.panel{padding:10px}.staff-cats,.comp-list{grid-template-columns:1fr}.loc-row{grid-template-columns:70px 1fr 32px}.chart{gap:4px}.month span{font-size:8px}}
+
+/* Compact midnight clinical theme */
+:root{--ink:#e6eff8;--muted:#94a9bd;--blue:#69b6ef;--cyan:#50d1c7;--purple:#a79bff;--green:#5bd1a1;--orange:#e8b86d;--red:#f18c98;--bg:#0b1521;--card:#142335;--line:#294055;--shadow:0 6px 18px rgba(0,0,0,.15)}
+body{background:linear-gradient(135deg,#091420,#112236 55%,#0b1927);color:var(--ink)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#142b44,#184b62 65%,#14505a);border:1px solid #326278;border-radius:10px;padding-right:145px}
+.hero-art{position:absolute;right:22px;top:9px;width:118px;height:118px;color:#9dddf3;opacity:.8;pointer-events:none}
+.card,.panel{background:#142335;border:1px solid #263c51;border-radius:9px}
+.stat:after{opacity:.12}.section-title span,.sub,.stat small,.stat label,.cat-sub,.detail-line,.person-count,.proc-foot{color:var(--muted)}
+select,input{background:#1b3045;color:#e9f4fc;border-color:#36516a;border-radius:6px}
+.back{border-radius:6px}.track,.proc-track{background:#263b50;border-radius:4px}.fill,.proc-fill{border-radius:4px}
+.category{background:#182b3e;border:1px solid #30475e;border-radius:7px;padding:11px}
+.category-head{border-bottom:1px solid #2b4054;padding-bottom:8px}.person-detail{border-color:#2c4054}
+.person-detail summary{padding:5px 0}.person-name{color:#e9f4ff}.person-body{background:#102033;border-radius:5px;padding:8px}
+.proc-detail,.comp-group,.compact-toggle{background:#192e42;border-color:#2e465e;border-radius:6px}
+.comp-group-body{background:#13273a;border-color:#2d4459}.comp-type,.detail-label{color:#e7f1fb}
+.comp-count{background:#402e3b;color:#ffc0bb;border-radius:5px}.mini-chip{background:#20374b;color:#c1d6e8;border-color:#38536b;border-radius:5px}
+.comp-breakdown-block span,.proc-name,.proc-value{color:#cbdff0}.breakdown span{background:#24415b;color:#c9e5fa;border-radius:4px}
+.table-wrap{border-color:#30485f;border-radius:6px}th{background:#21374b;color:#b4cadd}td{border-color:#2c4155}tr:hover td{background:#1d354b}.pill{background:#24465d;color:#9fd5ff;border-radius:5px}
+.comp-visual{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin:10px 0 12px}.small-title{font-size:11px!important;color:#c4d6e5;margin:0 0 9px!important}
+.mini-month-chart{height:132px;display:flex;align-items:end;gap:4px;border-bottom:1px solid #3b5066;padding:0 3px 3px}.mini-month-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;min-width:0}.mini-month-bar{width:min(22px,80%);background:linear-gradient(#f3a1a3,#bf617c);border-radius:3px 3px 0 0;min-height:2px}.mini-month-col small{font-size:9px;color:#9bb0c4}.mini-month-col em{font-style:normal;font-size:9px;color:#e7b1b8}
+.comp-bars{display:flex;flex-direction:column;gap:8px;max-height:160px;overflow:auto}.comp-bar-row{display:grid;grid-template-columns:minmax(90px,1fr) 1.5fr 28px;align-items:center;gap:7px;font-size:10px}.comp-bar-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.comp-bar-row .track{height:7px}.comp-bar-row .fill{background:linear-gradient(90deg,#b66b83,#f4a4a4)}.comp-bar-row b{text-align:right}
+.section-expand{border-top:1px solid #2d4359;margin-top:10px;padding-top:9px}.section-expand>summary{cursor:pointer;font-size:11px;font-weight:700;color:#cde5f5;display:flex;justify-content:space-between}.section-expand>summary span{font-weight:400;color:#9eb9ce}.section-expand .comp-list{margin-top:10px}
+.month-tabs{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 13px}.month-tab{background:#1b3146;color:#b8cddd;border:1px solid #35516a;border-radius:5px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer}.month-tab.active{background:#28658c;color:#fff;border-color:#64b4df}
+.staff-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.category{min-width:0}.cat-total{color:#8ed5e7}
+@media(max-width:900px){.staff-cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.staff-cats,.comp-visual{grid-template-columns:1fr}.hero{padding-right:18px}.hero-art{width:80px;height:80px;right:10px;top:8px;opacity:.3}.month-tab{padding:7px 8px}.category{padding:10px}}
+
+/* Latest refinements: slightly lighter cards, location KPI tiles and restrained staff detail */
+:root{--card:#1a2d42}
+.card,.panel{background:#1a2d42;border-color:#30485f}
+.location-overview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.location-kpi{background:#1a2d42;border:1px solid #30485f;padding:10px 11px;border-radius:7px;min-width:0}
+.location-kpi h4{margin:0 0 8px;font-size:11px;color:#dceaf6;letter-spacing:.3px}
+.location-kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.location-kpi label{display:block;font-size:9px;color:#9fb5c9;text-transform:uppercase;letter-spacing:.35px}
+.location-kpi strong{display:block;font-size:19px;color:#eaf5ff;margin-top:3px}
+.staff-role-chart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 10px}
+.role-chart-card{padding:9px 10px;background:#20374d;border:1px solid #36536c;border-radius:6px;min-width:0}
+.role-chart-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;font-weight:700;color:#e6f2fc;margin-bottom:8px}
+.role-chart-head strong{font-size:16px;color:#8fd5e5}
+.role-chart-track{height:8px;background:#30485f;border-radius:3px;overflow:hidden}
+.role-chart-fill{height:100%;background:linear-gradient(90deg,#54c9c4,#6eaff0);border-radius:3px}
+.staff-toggle-row{display:flex;justify-content:flex-end;margin:7px 0 10px}
+.staff-toggle{border:1px solid #3b5a75;background:#203a52;color:#cde8f9;border-radius:5px;padding:7px 11px;font-size:10px;font-weight:700;cursor:pointer}
+.staff-cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.category{background:#20364b;border-color:#38536c;border-radius:6px}
+.staff-person-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #344b61;font-size:10px}
+.staff-person-row span:first-child{min-width:0;overflow-wrap:anywhere;color:#e5f0fa}
+.staff-person-row b{white-space:nowrap;color:#9ed8e7}
+.staff-person-procs{margin:5px 0 9px 8px;display:flex;flex-direction:column;gap:5px}
+.staff-proc-row{display:grid;grid-template-columns:minmax(0,1fr) 1fr 28px;align-items:center;gap:7px;font-size:9px;color:#a9c0d3}
+.staff-proc-row .track{height:5px}
+.comp-month-list{display:flex;flex-direction:column;gap:5px}
+.comp-month{border:1px solid #314b63;border-radius:5px;background:#1a3045;overflow:hidden}
+.comp-month>summary{list-style:none;cursor:pointer;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;color:#dcebf8;font-size:10px;font-weight:700}
+.comp-month>summary::-webkit-details-marker{display:none}
+.comp-month>summary:after{content:'＋';color:#7fc9e3}
+.comp-month[open]>summary:after{content:'−'}
+.comp-patient-list{padding:6px 9px;border-top:1px solid #314b63;display:flex;flex-direction:column;gap:5px}
+.comp-patient{display:grid;grid-template-columns:95px minmax(0,1fr) auto;gap:8px;align-items:start;padding:6px 0;border-bottom:1px solid #293f54;font-size:9px;color:#bcd0e1}
+.comp-patient:last-child{border-bottom:0}
+.comp-patient b{color:#e7f2fb}
+.comp-patient small{color:#91abc0;font-size:9px;text-align:right}
+.comp-empty{font-size:10px;color:#8fa8bd;padding:8px}
+@media(max-width:900px){.location-overview{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.location-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.staff-role-chart{grid-template-columns:1fr}.staff-cats{grid-template-columns:1fr}.comp-patient{grid-template-columns:80px minmax(0,1fr)}.comp-patient small{grid-column:2;text-align:left}}
+
+
+/* Two-level staff drill-down: job > staff name > procedure bars */
+.job-detail{padding:0!important;background:#1b3045!important;border:1px solid #36516b!important;border-radius:8px!important;overflow:hidden}
+.job-detail>.job-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;color:#e8f2fb;font-size:12px;font-weight:800}
+.job-detail>.job-summary::-webkit-details-marker{display:none}
+.job-detail>.job-summary:after{content:'＋';color:#72c5ef;font-weight:900}
+.job-detail[open]>.job-summary:after{content:'−'}
+.job-detail>.job-summary .cat-total{font-size:11px;color:#8fd9d0;font-weight:800;white-space:nowrap}.toggle-hint{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border:1px solid #52718e;border-radius:5px;background:#243e56;color:#a9d9f2;font-size:9px;font-weight:900;letter-spacing:.35px;white-space:nowrap}.job-detail>.job-summary:after,.staff-person-detail>summary:after,.staff-place-detail>summary:after{display:none}
+.job-people{padding:2px 10px 9px;border-top:1px solid #36516b;background:#142638}
+.staff-person-detail{border-top:1px solid #30485f;padding:0!important}
+.staff-person-detail>summary{padding:8px 2px;color:#dce9f5;font-size:11px}
+.staff-person-detail>summary:after{content:'＋';color:#72c5ef}
+.staff-person-detail[open]>summary:after{content:'−'}
+.staff-person-detail .person-count{color:#91b9d4}
+.staff-person-detail .person-body{padding:4px 2px 10px}
+.staff-person-procs{display:flex;flex-direction:column;gap:7px}
+.staff-proc-row{display:grid;grid-template-columns:minmax(100px,1.2fr) minmax(70px,2fr) 30px;gap:8px;align-items:center;color:#a9c0d3;font-size:10px}
+.staff-proc-row .track{background:#263e54;height:7px}
+.staff-proc-row .fill{background:linear-gradient(90deg,#4dbfc8,#68a9ed)}
+@media(min-width:900px){.staff-cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Staff drill-down hierarchy: Job > Staff > Place > Procedure detail */
+.staff-place-list{padding:3px 0 5px 8px;display:flex;flex-direction:column;gap:5px}
+.staff-place-detail{border:1px solid #36516b;border-radius:5px;background:#1a3045;overflow:hidden}
+.staff-place-detail>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;padding:8px 10px;color:#dcebf8;font-size:10px;font-weight:800}
+.staff-place-detail>summary::-webkit-details-marker{display:none}
+.staff-place-detail>summary:after{content:'＋';color:#72c5ef}
+.staff-place-detail[open]>summary:after{content:'−'}
+.staff-place-detail>summary b{color:#91d7d1;white-space:nowrap}
+.staff-place-detail>.staff-person-procs{padding:6px 9px 9px;border-top:1px solid #30485f;margin:0}.job-detail>.job-summary,.staff-person-detail>summary,.staff-place-detail>summary{cursor:pointer;user-select:none}.staff-person-detail>summary{display:flex;align-items:center;gap:8px}.staff-person-detail>summary .person-name{flex:1}.staff-person-detail>summary .person-count{white-space:nowrap}@media(max-width:560px){.toggle-hint{font-size:8px;padding:4px 5px}.job-detail>.job-summary{flex-wrap:wrap}.staff-place-detail>summary{flex-wrap:wrap}}
+
+/* Explicit, high-visibility staff drill-down controls */
+.job-detail>.job-summary,.staff-person-detail>summary,.staff-place-detail>summary{display:flex!important;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.job-detail>.job-summary .job-name,.staff-person-detail .person-name,.staff-place-detail>summary>span:first-child{flex:1;min-width:0}
+.toggle-hint{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:5px 8px;border:1px solid #4b7897;border-radius:4px;background:#23445d;color:#bfe8ff;font-size:9px;font-weight:900;letter-spacing:.25px}
+.job-detail[open]>.job-summary .toggle-hint,.staff-person-detail[open]>summary .toggle-hint,.staff-place-detail[open]>summary .toggle-hint{background:#285a63;border-color:#4d9b98;color:#d1fff3}
+.job-detail>.job-summary:after,.staff-person-detail>summary:after,.staff-place-detail>summary:after{display:none!important}
+
+/* Symbol-only staff toggles: plus when closed, minus when expanded */
+.toggle-hint{width:23px;height:23px;flex:0 0 23px;padding:0;border:1px solid #5b86a5;border-radius:5px;background:#23445d;color:#c8efff;font-size:16px;line-height:1;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.job-detail[open]>.job-summary .toggle-hint,.staff-person-detail[open]>summary .toggle-hint,.staff-place-detail[open]>summary .toggle-hint{background:#285a63;border-color:#4d9b98;color:#d1fff3}
+.comp-patient-meta{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:4px;color:#a9bfd2;font-size:9px;line-height:1.5}
+.comp-patient-meta span{display:inline-block}
+@media(max-width:560px){.comp-patient-meta{display:grid;grid-template-columns:1fr;gap:2px}}
+
+.staff-place-selector{display:flex;align-items:center;gap:9px;margin:8px 0 10px;padding:8px 9px;background:rgba(70,130,170,.08);border:1px solid var(--line);border-radius:8px}.staff-place-selector label{font-size:9px;font-weight:800;letter-spacing:.7px;color:var(--muted)}.staff-place-select{min-width:0;flex:1;padding:8px 10px;border:1px solid #46647e;border-radius:7px;background:#20364d;color:#eaf4fc;font-size:11px;font-weight:700}.staff-person-procs{padding:7px 2px 3px}.job-place-selector{margin:9px 0 8px}.job-staff-list{display:flex;flex-direction:column;gap:5px;padding:0 0 5px 8px}.staff-proc-row{display:grid;grid-template-columns:minmax(110px,190px) 1fr 38px;align-items:center;gap:8px;margin:7px 0;font-size:10px}.staff-proc-row>span{overflow-wrap:anywhere;color:var(--ink)}.staff-proc-row b{text-align:right;color:var(--ink)}
+
+/* Case records: clear date-led timeline with red complication alerts */
+.timeline-legend{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 13px;color:#9fb5c9;font-size:10px}.timeline-legend span{display:inline-flex;align-items:center;gap:6px}.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block}.legend-dot.normal{background:#58c7b1}.legend-dot.alert{background:#f05e69}.records-timeline{position:relative;max-height:620px;overflow:auto;padding:2px 5px 4px 8px}.timeline-day{display:grid;grid-template-columns:100px 1fr;gap:14px;position:relative;padding-bottom:15px}.timeline-date{position:sticky;top:0;align-self:start;padding:9px 7px 0 0;color:#b8cce0;font-size:11px;font-weight:800;text-align:right}.timeline-date:after{content:"";position:absolute;right:-8px;top:12px;width:8px;height:8px;border-radius:50%;background:#64b6e7;border:2px solid #183047;z-index:2}.timeline-cases{border-left:2px solid #35536d;padding:0 0 2px 14px;display:flex;flex-direction:column;gap:7px;min-width:0}.timeline-case{position:relative;border:1px solid #35516a;border-left:4px solid #4db9aa;border-radius:6px;background:#1a3045;padding:9px 11px;min-width:0}.timeline-case:before{content:"";position:absolute;left:-20px;top:14px;width:6px;height:6px;border-radius:50%;background:#69cbbd;border:2px solid #183047}.timeline-case.has-complication{border-color:#8c424e;border-left:4px solid #f05e69;background:linear-gradient(100deg,rgba(133,43,56,.26),rgba(26,48,69,.98) 48%)}.timeline-case.has-complication:before{background:#f05e69}.timeline-case-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.timeline-procedure{font-size:12px;font-weight:800;color:#edf6ff;overflow-wrap:anywhere}.timeline-wch{font-size:11px;font-weight:800;color:#83cfff;white-space:nowrap}.timeline-meta{display:flex;gap:5px 14px;flex-wrap:wrap;margin-top:7px;color:#a9bfd2;font-size:10px;line-height:1.45}.timeline-meta b{color:#dce9f4;font-weight:700}.timeline-location{display:inline-block;padding:3px 7px;border-radius:4px;background:#25465f;color:#a9dcff;font-size:9px;font-weight:800}.timeline-complication{margin-top:7px;padding:6px 8px;border-radius:4px;background:rgba(240,94,105,.13);border:1px solid rgba(240,94,105,.38);color:#ffabb2;font-size:10px;line-height:1.4}.timeline-complication strong{color:#ff7f8a;letter-spacing:.35px;font-size:9px;margin-right:5px}.timeline-no-comp{color:#7f9bb2;font-size:9px;margin-top:6px}.timeline-day:last-child{padding-bottom:0}@media(max-width:560px){.records-timeline{padding-left:0}.timeline-day{grid-template-columns:66px 1fr;gap:9px}.timeline-date{font-size:10px}.timeline-cases{padding-left:11px}.timeline-case{padding:8px}.timeline-meta{gap:4px 9px}}
+
+.patient-search-row{display:flex;gap:8px;align-items:center}.patient-search-row input{flex:1;min-width:0;padding:11px 12px;border:1px solid #46647e;border-radius:5px;background:#172b3f;color:#edf6ff;font-size:12px;outline:none}.patient-search-row input:focus{border-color:#69bce8;box-shadow:0 0 0 2px rgba(105,188,232,.12)}.patient-search-row button{padding:11px 17px;border:1px solid #4c9dba;border-radius:5px;background:#24516a;color:#e9f8ff;font-size:11px;font-weight:800;cursor:pointer}.patient-search-hint{margin:7px 0 4px;color:#8fa9bf;font-size:10px}.patient-search-status{min-height:18px;margin:6px 0;color:#9fc7dc;font-size:10px}.patient-match{margin:8px 0 12px;padding:10px 12px;border:1px solid #35516a;border-radius:5px;background:#1a3045}.patient-match h3{margin:0 0 3px;color:#edf6ff;font-size:13px}.patient-match .patient-match-meta{color:#8fb5cf;font-size:10px}.patient-history-title{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:12px 0 7px;color:#d9e9f5;font-size:11px;font-weight:800}.patient-history-title span{color:#8fb5cf;font-size:10px;font-weight:600}@media(max-width:560px){.patient-search-row{align-items:stretch}.patient-search-row button{padding:10px 12px}}
+
+/* Complication grouping and category-coloured patient timelines */
+.comp-filter-row{display:flex;align-items:center;gap:10px;margin:12px 0 9px;padding-top:10px;border-top:1px solid #2d465e}
+.comp-filter-row label{font-size:9px;font-weight:800;letter-spacing:.7px;color:#91abc0}
+.comp-filter-row select{min-width:190px;padding:8px 10px;border:1px solid #45637d;border-radius:5px;background:#172d42;color:#eaf4fc;font-size:11px;font-weight:700}
+.comp-case-list{display:flex;flex-direction:column;gap:6px}
+.cast-case{border:1px solid #36536d;border-radius:5px;background:#172d42;overflow:hidden}
+.cast-case>summary{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:9px 10px;cursor:pointer;list-style:none}
+.cast-case>summary::-webkit-details-marker{display:none}
+.cast-case>summary:after{content:'＋';color:#83cfff;font-weight:800}
+.cast-case[open]>summary:after{content:'−'}
+.cast-case-title{font-size:10px;font-weight:800;color:#e8f3fc;min-width:0}
+.cast-case-meta{font-size:9px;color:#91abc0;text-align:right}
+.cast-case-timeline{padding:9px;border-top:1px solid #314b63}
+.case-timeline-intro{font-size:10px;color:#b8d0e2;margin-bottom:8px;font-weight:700}
+.horizontal-patient-timeline{display:flex;gap:9px;overflow-x:auto;padding:3px 2px 12px;align-items:stretch;scroll-snap-type:x proximity}
+.horizontal-event{position:relative;flex:0 0 205px;min-width:205px;padding:10px;border:1px solid #35516a;border-top:3px solid var(--event-color,#58c7b1);border-radius:5px;background:#1a3045;scroll-snap-align:start}
+.horizontal-event:before{content:'';position:absolute;top:-7px;left:14px;width:9px;height:9px;border-radius:50%;background:var(--event-color,#58c7b1);border:2px solid #14283b}
+.horizontal-event-date{font-size:10px;font-weight:800;color:#d9eaf7;margin-bottom:8px}
+.horizontal-event-procedure{font-size:11px;font-weight:800;color:#f0f7fc;min-height:30px;margin-bottom:7px;overflow-wrap:anywhere}
+.horizontal-event-line{font-size:9px;color:#a9bfd2;line-height:1.6;overflow-wrap:anywhere}
+.horizontal-event-comp{margin-top:8px;padding:5px 6px;border-radius:3px;background:color-mix(in srgb,var(--event-color,#58c7b1) 14%,transparent);color:var(--event-color,#58c7b1);font-size:9px;font-weight:800;overflow-wrap:anywhere}
+.timeline-case.has-complication{border-color:var(--case-color,#f05e69);border-left-color:var(--case-color,#f05e69);background:linear-gradient(100deg,color-mix(in srgb,var(--case-color,#f05e69) 17%,transparent),rgba(26,48,69,.98) 55%)}
+.timeline-case.has-complication:before{background:var(--case-color,#f05e69)}
+.timeline-complication{border-color:color-mix(in srgb,var(--case-color,#f05e69) 45%,transparent);background:color-mix(in srgb,var(--case-color,#f05e69) 12%,transparent);color:var(--case-color,#f05e69)}
+@media(max-width:560px){.comp-filter-row{align-items:flex-start;flex-direction:column;gap:6px}.cast-case>summary{flex-direction:column;gap:4px}.cast-case-meta{text-align:left}.horizontal-event{flex-basis:185px;min-width:185px}}
+
+
+.procedure-insight-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.procedure-insight-controls label{font-size:9px;font-weight:800;letter-spacing:.6px;color:var(--muted)}.procedure-insight-controls select{padding:7px 9px;font-size:10px;font-weight:700;border-radius:5px;background:#20364d;color:#eaf4fc;border:1px solid #46647e}.staff-count-meter{flex:1;min-width:35px;max-width:105px}.staff-count-track{display:block;height:6px;border-radius:5px;background:#30485f;overflow:hidden}.staff-count-fill{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#4dbfc8,#68a9ed)}.staff-person-detail>summary .person-count{font-size:9px}
+@media(max-width:560px){.procedure-insight-controls{width:100%;justify-content:flex-start}.procedure-insight-head{align-items:flex-start;flex-direction:column}.staff-count-meter{max-width:65px}}
+
+.page-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.page-nav-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 11px;border:1px solid #ffffff45;border-radius:7px;background:#ffffff12;color:#eaf6ff;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s}
+.page-nav-link:hover{background:#ffffff25;border-color:#ffffff88}
+.page-nav-link.active{background:#e3f5ff;color:#174567;border-color:#e3f5ff;cursor:default}
+.clinic-wrap-icon{width:34px;height:34px;padding:0;border-radius:8px;border-color:#79c6e4;background:rgba(111,198,226,.16);color:#d9f5ff;font-size:17px;cursor:pointer;box-shadow:0 0 0 1px rgba(121,198,228,.08);transition:background .18s,border-color .18s,transform .18s}
+.clinic-wrap-icon:hover{background:rgba(121,198,228,.3);border-color:#b2e8fb;transform:translateY(-1px)}
+.clinic-wrap-icon:focus-visible{outline:2px solid #b2e8fb;outline-offset:3px}
+
+@media(max-width:760px){.hero-bottom{align-items:stretch}.page-nav{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:2px 0 7px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.page-nav-link{flex:0 0 auto}.control{flex-wrap:wrap}}
+
+/* Refined colour system: balanced analogous accents with accessible contrast. */
+html[data-theme="dark"]{
+ --kn-bg:#101a2b;--kn-panel:#19283b;--kn-panel2:#21334a;--kn-line:#354b64;
+ --kn-text:#e8f0fa;--kn-muted:#a9bbcf;--kn-accent:#e58bb3;--kn-input:#142338;
+ --kn-shadow:0 10px 28px rgba(0,0,0,.24);
+}
+html[data-theme="light"]{
+ --kn-bg:#f2f6fa;--kn-panel:#ffffff;--kn-panel2:#f5f8fc;--kn-line:#d5e0eb;
+ --kn-text:#20364d;--kn-muted:#667d93;--kn-accent:#2878b9;--kn-input:#ffffff;
+ --kn-shadow:0 8px 24px rgba(34,66,96,.08);
+}
+html[data-theme="dark-gold"]{
+ --kn-bg:#171a20;--kn-panel:#242a32;--kn-panel2:#2d343d;--kn-line:#515b64;
+ --kn-text:#f1eee6;--kn-muted:#c0b9a8;--kn-accent:#d9b76b;--kn-input:#20262e;
+ --kn-shadow:0 10px 28px rgba(0,0,0,.3);
+}
+html[data-theme="dark"] .hero{background:linear-gradient(115deg,#172c46,#244b68 62%,#286c73)!important;border:1px solid #3c5b73}
+html[data-theme="dark-gold"] .hero{background:linear-gradient(115deg,#292d35,#414039 62%,#62512e)!important;border:1px solid #756644}
+html[data-theme="light"] .hero{background:linear-gradient(115deg,#e5eff9,#dcecf3 62%,#e4f2ed)!important}
+html[data-theme="dark"] .comp-count{background:#49303a;color:#ffc1d4}
+html[data-theme="dark-gold"] .comp-count{background:#49402d;color:#f3d58f}
+html[data-theme="light"] .comp-count{background:#fff0eb;color:#a94f43}
+.wrap{width:100%;max-width:none;margin:0 auto}
+body{padding:clamp(8px,1.25vw,18px)}
+.comp-rate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,34px);width:min(100%,790px);margin:2px auto 9px;justify-items:center;align-items:center}
+.comp-rate-card{--rate-accent:#f08ab4;width:min(100%,148px);aspect-ratio:1/1;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:11px;border:1.5px solid color-mix(in srgb,var(--rate-accent) 55%,var(--kn-line));border-radius:50%;background:radial-gradient(circle at 32% 24%,color-mix(in srgb,var(--rate-accent) 31%,var(--kn-panel2)),var(--kn-panel2) 74%);box-shadow:0 7px 22px color-mix(in srgb,var(--rate-accent) 23%,transparent),inset 0 1px 0 rgba(255,255,255,.1);transition:transform .18s ease,box-shadow .18s ease}
+.comp-rate-card:nth-child(1){--rate-accent:#f18b9c}
+.comp-rate-card:nth-child(2){--rate-accent:#a99aff}
+.comp-rate-card:nth-child(3){--rate-accent:#f08ab4}
+.comp-rate-card:hover{transform:translateY(-3px);box-shadow:0 11px 25px color-mix(in srgb,var(--rate-accent) 32%,transparent),inset 0 1px 0 rgba(255,255,255,.12)}
+.comp-rate-card span{display:block;max-width:90%;color:var(--kn-text);font-size:clamp(8px,1vw,10px);font-weight:850;letter-spacing:.45px;line-height:1.25;text-transform:uppercase}
+.comp-rate-card strong{display:block;margin:2px 0;color:var(--rate-accent);font-size:clamp(21px,3vw,30px);font-weight:900;line-height:1;text-shadow:0 2px 13px color-mix(in srgb,var(--rate-accent) 35%,transparent)}
+.comp-rate-card small{display:block;color:var(--kn-muted);font-size:8px;line-height:1.15}
+html[data-theme="light"] .comp-rate-card{background:radial-gradient(circle at 32% 24%,color-mix(in srgb,var(--rate-accent) 22%,white),#eaf1f8 76%);box-shadow:0 7px 20px color-mix(in srgb,var(--rate-accent) 19%,transparent)}
+html[data-theme="light"] .comp-rate-card span{color:#29465f}
+html[data-theme="light"] .comp-rate-card strong{color:color-mix(in srgb,var(--rate-accent) 78%,#6d4160)}
+html[data-theme="dark-gold"] .comp-rate-card{border-color:color-mix(in srgb,var(--rate-accent) 42%,#927744);background:radial-gradient(circle at 32% 24%,color-mix(in srgb,var(--rate-accent) 19%,#574321),#292315 76%);box-shadow:0 7px 20px color-mix(in srgb,var(--rate-accent) 18%,transparent)}
+html[data-theme="dark-gold"] .comp-rate-card strong{color:color-mix(in srgb,var(--rate-accent) 48%,#f2c96f)}
+.comp-visual{grid-template-columns:1.15fr 1fr;gap:12px;margin:7px 0 9px}
+.comp-summary{margin:0 0 7px}
+@media(max-width:700px){.comp-rate-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;margin:2px auto 8px}.comp-rate-card{width:100%;max-width:124px;padding:7px}.comp-rate-card small{font-size:7px}.wrap{width:100%}}
+@media(max-width:420px){.comp-rate-card{max-width:108px}.comp-rate-card strong{font-size:clamp(18px,5vw,23px)}.comp-rate-card span{font-size:7px}.comp-rate-card small{font-size:6px}}
+
+</style><style id="klikNikThemeStyles">
+:root{--kn-bg:#0b1521;--kn-panel:#1a2d42;--kn-panel2:#142638;--kn-line:#38536c;--kn-text:#e6eff8;--kn-muted:#9fb5c9;--kn-accent:#f08ab4;--kn-input:#172b3f;--kn-shadow:0 8px 24px rgba(0,0,0,.18)}
+html[data-theme="light"]{--kn-bg:#f1f5f9;--kn-panel:#fff;--kn-panel2:#f7fafd;--kn-line:#d7e1eb;--kn-text:#20364d;--kn-muted:#687d91;--kn-accent:#d65b91;--kn-input:#fff;--kn-shadow:0 8px 24px rgba(35,65,95,.08)}
+html[data-theme="dark-gold"]{--kn-bg:#17140e;--kn-panel:#292316;--kn-panel2:#211c12;--kn-line:#65532c;--kn-text:#f5ecd7;--kn-muted:#c2b28d;--kn-accent:#e5bd65;--kn-input:#211c12;--kn-shadow:0 8px 24px rgba(0,0,0,.28)}
+body{background:var(--kn-bg)!important;color:var(--kn-text)!important}
+html[data-theme="dark"] body{background:linear-gradient(135deg,#091420,#112236 55%,#0b1927)!important}
+html[data-theme="dark-gold"] body{background:linear-gradient(135deg,#15120c,#282113 55%,#17140e)!important}
+html[data-theme="light"] body{background:linear-gradient(140deg,#edf4fa,#f7f8fb 55%,#f8f5ef)!important}
+.hero{box-shadow:var(--kn-shadow)!important}
+html[data-theme="light"] .hero{background:linear-gradient(115deg,#e6f0fa,#dcecf4 65%,#e5f4f1)!important;color:#20364d!important;border:1px solid #cbdce9}
+html[data-theme="light"] .hero p,html[data-theme="light"] .control,html[data-theme="light"] .status{color:#49657d!important}
+html[data-theme="dark-gold"] .hero{background:linear-gradient(115deg,#332814,#4b3a1c 65%,#59451e)!important;border:1px solid #806b3d}
+.card,.panel,.location-kpi{background:var(--kn-panel)!important;border-color:var(--kn-line)!important;box-shadow:var(--kn-shadow)!important;color:var(--kn-text)!important}
+.category,.role-chart-card,.job-detail,.staff-place-detail,.comp-group,.comp-month,.cast-case,.timeline-case,.horizontal-event,.patient-match,.proc-detail,.compact-toggle,.person-body{background:var(--kn-panel2)!important;border-color:var(--kn-line)!important;color:var(--kn-text)!important}
+.comp-group-body,.job-people,.comp-patient-list{background:var(--kn-panel2)!important;border-color:var(--kn-line)!important}
+.section-title h2,.panel h3,.small-title,.comp-type,.person-name,.detail-label,.timeline-procedure,.timeline-date,.horizontal-event-date,.horizontal-event-procedure,.patient-match h3,.job-detail>.job-summary,.staff-person-detail>summary,.staff-place-detail>summary{color:var(--kn-text)!important}
+.section-title span,.sub,.stat label,.stat small,.cat-sub,.detail-line,.person-count,.proc-foot,.location-kpi label,.comp-breakdown-block span,.comp-patient,.timeline-meta,.patient-match-meta,.patient-search-hint,.patient-search-status,.footer{color:var(--kn-muted)!important}
+.location-kpi h4,.location-kpi strong,.role-chart-head,.staff-person-row span:first-child,.timeline-meta b{color:var(--kn-text)!important}
+select,input,.staff-place-select,.procedure-insight-controls select,.comp-filter-row select,.patient-search-row input{background:var(--kn-input)!important;color:var(--kn-text)!important;border-color:var(--kn-line)!important}
+select option{background:var(--kn-panel);color:var(--kn-text)}
+.month-tab{background:var(--kn-panel2)!important;color:var(--kn-text)!important;border-color:var(--kn-line)!important}
+.month-tab.active{background:color-mix(in srgb,var(--kn-accent) 24%,var(--kn-panel))!important;border-color:var(--kn-accent)!important;color:var(--kn-text)!important}
+.staff-toggle,.patient-search-row button{background:color-mix(in srgb,var(--kn-accent) 20%,var(--kn-panel))!important;color:var(--kn-text)!important;border-color:var(--kn-accent)!important}
+html[data-theme="light"] .page-nav-link{color:#24445f;border-color:#9bb6ca;background:#ffffff70}
+html[data-theme="light"] .page-nav-link.active{background:#244f70;color:#fff;border-color:#244f70}
+.track,.proc-track,.role-chart-track,.staff-count-track{background:color-mix(in srgb,var(--kn-muted) 22%,var(--kn-panel))!important}
+.comp-count{background:color-mix(in srgb,var(--kn-accent) 17%,var(--kn-panel))!important;color:var(--kn-accent)!important}
+.mini-chip,.breakdown span,.pill,.timeline-location{background:color-mix(in srgb,var(--kn-accent) 12%,var(--kn-panel))!important;color:var(--kn-text)!important;border-color:var(--kn-line)!important}
+table th{background:var(--kn-panel2)!important;color:var(--kn-muted)!important}table td{border-color:var(--kn-line)!important;color:var(--kn-text)!important}
+tr:hover td{background:color-mix(in srgb,var(--kn-accent) 8%,var(--kn-panel))!important}.table-wrap{border-color:var(--kn-line)!important}
+#kliknikThemeDock{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#kliknikThemeDock .kn-theme-label{font-size:9px;font-weight:800;letter-spacing:.7px;color:var(--kn-muted)}
+#kliknikThemeDock button{border:1px solid var(--kn-line)!important;border-radius:6px;padding:7px 9px;background:var(--kn-panel2)!important;color:var(--kn-text)!important;font-size:10px;font-weight:800;cursor:pointer}
+#kliknikThemeDock button[aria-pressed="true"]{border-color:var(--kn-accent)!important;box-shadow:inset 0 0 0 1px var(--kn-accent);color:var(--kn-accent)!important}
+@media(max-width:760px){#kliknikThemeDock{width:100%;order:3}#kliknikThemeDock button{flex:1}}
+</style>
+
+<style id="klikNikDarkPolish">
+/* Darker midnight palette: preserve the existing light and dark-gold themes. */
+html[data-theme="dark"]{
+  --kn-bg:#070e18;
+  --kn-panel:#111e2d;
+  --kn-panel2:#0c1927;
+  --kn-line:#263b50;
+  --kn-text:#edf4fc;
+  --kn-muted:#9aafc4;
+  --kn-shadow:0 12px 30px rgba(0,0,0,.32);
+}
+html[data-theme="dark"] body{
+  background:radial-gradient(ellipse at 50% -18%,#14263a 0%,#091421 48%,#050b13 100%)!important;
+  background-attachment:fixed!important;
+}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .location-kpi{
+  background:linear-gradient(145deg,#132337 0%,#0e1b2a 100%)!important;
+  border-color:#2b4158!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.025)!important;
+}
+html[data-theme="dark"] .section-title h2{position:relative;padding-left:10px}
+html[data-theme="dark"] .section-title h2:before{
+  content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:4px;
+  background:linear-gradient(180deg,#63c8d0,#7e9df0);
+}
+html[data-theme="dark"] .panel{border-radius:14px}
+html[data-theme="dark"] .comp-rate-card{
+  background:radial-gradient(circle at 32% 23%,color-mix(in srgb,var(--rate-accent) 25%,#17263a),#0b1827 78%)!important;
+  border-color:color-mix(in srgb,var(--rate-accent) 62%,#263b50)!important;
+  box-shadow:0 8px 24px color-mix(in srgb,var(--rate-accent) 19%,transparent),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+html[data-theme="dark"] .comp-rate-card:hover{transform:translateY(-3px) scale(1.025)}
+html[data-theme="dark"] .track,
+html[data-theme="dark"] .proc-track,
+html[data-theme="dark"] .role-chart-track{background:#26394d!important}
+html[data-theme="dark"] .mini-month-chart{border-bottom-color:#30465d}
+html[data-theme="dark"] .mini-month-bar{box-shadow:0 0 10px rgba(239,133,159,.16)}
+html[data-theme="dark"] .comp-group,
+html[data-theme="dark"] .comp-month,
+html[data-theme="dark"] .staff-place-detail,
+html[data-theme="dark"] .job-detail{border-color:#2a4056!important}
+html[data-theme="dark"] .comp-group summary:hover,
+html[data-theme="dark"] .comp-month>summary:hover,
+html[data-theme="dark"] .staff-place-detail>summary:hover,
+html[data-theme="dark"] .job-detail>.job-summary:hover{background:rgba(111,169,210,.07)}
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] input:focus{border-color:#65b9d8!important;box-shadow:0 0 0 3px rgba(101,185,216,.12)!important}
+@media(prefers-reduced-motion:no-preference){
+  html[data-theme="dark"] .panel,html[data-theme="dark"] .card{transition:border-color .18s ease,box-shadow .18s ease}
+  html[data-theme="dark"] .panel:hover{border-color:#38536c!important;box-shadow:0 13px 30px rgba(0,0,0,.28)!important}
+}
+</style>
+
+</head><body><main class="wrap">
+<header class="hero"><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="49" stroke="currentColor" stroke-width="2" opacity=".5"/><path d="M60 28v64M28 60h64" stroke="currentColor" stroke-width="13" stroke-linecap="round" opacity=".35"/><path d="M25 81h20l10-24 12 15 10-30 10 20h11" stroke="#71e2dc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Paediatric Orthopaedic Analytics</h1><p>Consolidated reporting of patients, procedures, complications, locations and staff activity.</p><div class="hero-bottom"><nav class="page-nav" aria-label="Main page navigation">
+<a class="page-nav-link" href="https://script.google.com/macros/s/AKfycbxXazvd5XBuWPESd1qh3E46ww8j__Rouw_gpdX-JDbY6AT0QXaOMs5nwNuCpZixMuPl/exec">⌂ Home</a>
+<a class="page-nav-link" href="https://script.google.com/macros/s/AKfycbxXazvd5XBuWPESd1qh3E46ww8j__Rouw_gpdX-JDbY6AT0QXaOMs5nwNuCpZixMuPl/exec?page=oncall">＋ On-call Form</a>
+<a class="page-nav-link" href="https://script.google.com/macros/s/AKfycbxXazvd5XBuWPESd1qh3E46ww8j__Rouw_gpdX-JDbY6AT0QXaOMs5nwNuCpZixMuPl/exec?page=wardemot">▦ Ward / EMOT / ELOT</a>
+<button class="page-nav-link clinic-wrap-icon" type="button" onclick="openClinicWrapPrompt()" aria-label="Open Clinic Wrap" title="Clinic Wrap"><span aria-hidden="true">✦</span></button>
+
+</nav><div class="control">REPORT YEAR <select id="yearSelect" onchange="loadData(this.value)"></select><span class="status" id="status">Loading data…</span></div></div></header>
+<div class="error" id="error"></div>
+<div class="section-title"><h2>Overview</h2><span>LOGALL · all five service locations</span></div><section class="stats"><div class="card stat" style="--tint:#e2f6ef"><label>TOTAL PATIENTS</label><strong id="uniqueWch">—</strong><small>Unique WCH numbers</small></div><div class="card stat" style="--tint:#f0eaff"><label>PROCEDURES RECORDED</label><strong id="totalProcedures">—</strong><small>Total procedure entries</small></div><div class="card stat" style="--tint:#fff0df"><label>ACTIVE STAFF</label><strong id="staffCount">—</strong><small>Staff appearing in LOGALL</small></div></section>
+<section class="location-overview" id="locationOverview"></section>
+<div class="section-title"><h2>Case Activity</h2><span>Yearly distribution and trends</span></div><section class="grid2"><div class="panel"><h3>Monthly Case Trend</h3><div class="sub">Number of recorded entries per month</div><div class="chart" id="monthlyChart"></div></div><div class="panel"><h3>Cases by Location</h3><div class="sub">Ward combines WARD and WARD11D</div><div class="loc-list" id="locationChart"></div></div></section>
+<div class="section-title"><h2>Procedure Insights</h2><span>Most frequently recorded procedures</span></div><section class="panel procedure-insight"><div class="procedure-insight-head"><h3>Top Procedures</h3><div class="procedure-insight-controls"><label for="procedurePlaceSelect">PLACE</label><select id="procedurePlaceSelect" onchange="renderProcedures()"><option value="ALL">ALL</option><option value="WARD">WARD</option><option value="EMOT">EMOT</option><option value="ELOT">ELOT</option><option value="CLINIC">CLINIC</option><option value="ONCALL">ONCALL</option></select><span>Top 10 · selected year</span></div></div><div class="proc-list" id="procedureChart"></div></section>
+<div class="section-title"><h2>Complication Analysis</h2><span>Listed XCOMP categories only</span></div><section class="panel"><div class="comp-rate-grid" id="compRateGrid" aria-label="Complication percentages"><div class="comp-rate-card"><span>Saw Cutter-related</span><strong id="sawCompRate">—</strong><small>Source: XCOMP!AX11</small></div><div class="comp-rate-card"><span>Cast-related</span><strong id="castCompRate">—</strong><small>Source: XCOMP!AX10</small></div><div class="comp-rate-card"><span>Overall complication</span><strong id="overallCompRate">—</strong><small>Source: XCOMP!AX12</small></div></div><div class="comp-summary" id="compSummary"></div><div class="comp-visual"><div><h3 class="small-title">Monthly complications</h3><div class="mini-month-chart" id="compMonthlyChart"></div></div><div><h3 class="small-title">By complication type</h3><div class="comp-bars" id="compBars"></div></div></div><div class="comp-filter-row"><label for="complicationGroupSelect">COMPLICATION GROUP</label><select id="complicationGroupSelect" onchange="renderComplicationGroup()"><option value="saw">Saw Cutter Related</option><option value="cast">Cast Related</option></select></div><div class="comp-list" id="complicationList"></div></section>
+<div class="section-title"><h2>Staff Role Detail</h2><span>Procedure totals by job category</span></div><section class="panel"><div class="month-tabs" id="staffMonthTabs"></div><div class="staff-role-chart" id="staffRoleChart"></div><div class="staff-cats" id="staffCategories"></div></section>
+<div class="section-title"><h2>Case Records</h2><span id="recordCount">Search a patient to view history</span></div><section class="panel"><div class="patient-search-row"><input id="patientSearch" type="search" placeholder="Search by patient name or WCH number…" autocomplete="off" aria-label="Search patient by name or WCH number"><button type="button" id="patientSearchButton" onclick="searchPatientHistory()">Search</button></div><div class="patient-search-hint">Enter a patient name or WCH number to view that patient’s complete procedure history.</div><div id="patientSearchStatus" class="patient-search-status" aria-live="polite"></div><div id="patientTimelineResults" aria-live="polite"></div><div class="timeline-legend"><span><i class="legend-dot normal"></i> No complication recorded</span><span><i class="legend-dot alert"></i> Complication recorded</span></div></section>
+<div class="footer">PAEDIATRIC ORTHOPAEDIC CENSUS · ANALYTICS</div></main>
+<script>
+let data=null;let selectedStaffMonth=-1;const fmt=n=>Number(n||0).toLocaleString();const monthNames=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function goBack(){const homeUrl='https://script.google.com/macros/s/AKfycbxXazvd5XBuWPESd1qh3E46ww8j__Rouw_gpdX-JDbY6AT0QXaOMs5nwNuCpZixMuPl/exec';try{window.top.location.href=homeUrl}catch(e){window.location.href=homeUrl}}
+function init(){google.script.run.withSuccessHandler(years=>{const s=document.getElementById('yearSelect');s.innerHTML='';(years||[]).forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent=y;s.appendChild(o)});if(years&&years.length)loadData(years[0]);else setStatus('No years found')}).withFailureHandler(showError).getLogAllAnalyticsYears()}
+function loadData(y){setStatus('Loading…');document.getElementById('error').style.display='none';google.script.run.withSuccessHandler(d=>{data=d;render();loadComplicationRates();setStatus('Updated · '+new Date().toLocaleTimeString())}).withFailureHandler(showError).getLogAllAnalyticsData(Number(y))}
+function loadComplicationRates(){
+ const ids={saw:'sawCompRate',cast:'castCompRate',overall:'overallCompRate'};
+ google.script.run.withSuccessHandler(r=>{
+  Object.keys(ids).forEach(k=>{
+   const el=document.getElementById(ids[k]);
+   if(el)el.textContent=(r&&r[k]!==undefined&&r[k]!==null&&String(r[k]).trim()!=='')?String(r[k]):'—';
+  });
+ }).withFailureHandler(err=>{
+  Object.values(ids).forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='—';});
+  console.warn('Unable to load XCOMP complication percentages',err);
+ }).getXcompComplicationRates();
+}
+function setStatus(t){document.getElementById('status').textContent=t}function showError(e){const box=document.getElementById('error');box.style.display='block';box.textContent=e&&e.message?e.message:String(e);setStatus('Unable to load')}
+function makeBreakdown(items){return (items||[]).map(x=>`<span>${esc(x.name)} · ${fmt(x.count)}</span>`).join('')}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){if(!data)return;const s=data.summary||{};document.getElementById('uniqueWch').textContent=fmt(s.uniqueWch);document.getElementById('totalProcedures').textContent=fmt(s.totalProcedures);document.getElementById('staffCount').textContent=fmt(s.staffCount);renderLocationOverview();renderMonthly();renderLocations();renderProcedures();renderComplications();renderStaffTabs();renderStaff()}
+function renderLocationOverview(){const el=document.getElementById('locationOverview');el.innerHTML='';(data.locations||[]).forEach(x=>{const card=document.createElement('div');card.className='location-kpi';const title=document.createElement('h4');title.textContent=x.name;const grid=document.createElement('div');grid.className='location-kpi-grid';[['Procedures',x.procedures??x.count],['Patients',x.patients]].forEach(([label,value])=>{const box=document.createElement('div');const l=document.createElement('label');l.textContent=label;const n=document.createElement('strong');n.textContent=fmt(value);box.append(l,n);grid.appendChild(box)});card.append(title,grid);el.appendChild(card)})}
+function renderMonthly(){const vals=data.months||[],max=Math.max(1,...vals),el=document.getElementById('monthlyChart');el.innerHTML='';monthNames.forEach((n,i)=>{const col=document.createElement('div');col.className='month';const area=document.createElement('div');area.className='bar-area';const bar=document.createElement('div');bar.className='bar';bar.style.height=(Number(vals[i]||0)/max*100)+'%';const num=document.createElement('em');num.textContent=fmt(vals[i]);bar.appendChild(num);area.appendChild(bar);const label=document.createElement('span');label.textContent=n;col.append(area,label);el.appendChild(col)})}
+function renderLocations(){const items=data.locations||[],max=Math.max(1,...items.map(x=>x.count)),el=document.getElementById('locationChart');el.innerHTML='';items.forEach(x=>{const row=document.createElement('div');row.className='loc-row';const name=document.createElement('span');name.textContent=x.name;const track=document.createElement('div');track.className='track';const fill=document.createElement('div');fill.className='fill';fill.style.width=(x.count/max*100)+'%';track.appendChild(fill);const n=document.createElement('b');n.textContent=fmt(x.count);row.append(name,track,n);el.appendChild(row)})}
+function renderProcedures(){
+ const el=document.getElementById('procedureChart');el.innerHTML='';
+ const selected=(document.getElementById('procedurePlaceSelect')||{}).value||'ALL';
+ const records=Array.isArray(data.records)?data.records:[];const totals={};const placeCounts={};
+ records.forEach(r=>{
+  let place=String(r.location||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(place==='WARD11D'||place==='WARD')place='WARD';
+  else if(place==='PROCEDURE'||place==='CLINIC')place='CLINIC';
+  else if(place==='ONCALL1'||place==='ONCALL')place='ONCALL';
+  const procedure=String(r.procedure||'').trim();if(!procedure)return;
+  if(selected!=='ALL'&&place!==selected)return;
+  const key=procedure.toUpperCase();if(!totals[key])totals[key]={name:procedure,count:0,places:{}};
+  totals[key].count++;totals[key].places[place]=(totals[key].places[place]||0)+1;
+ });
+ const items=Object.values(totals).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)).slice(0,10);
+ const max=Math.max(1,...items.map(x=>x.count));
+ if(!items.length){el.innerHTML='<div class="empty">No procedure records for '+(selected==='ALL'?'this year.':selected+' in this year.')+'</div>';return;}
+ items.forEach(x=>{const row=document.createElement('div');row.className='proc-item';const main=document.createElement('div');main.className='proc-item-main';const name=document.createElement('span');name.className='proc-name';name.textContent=x.name;const foot=document.createElement('span');foot.className='proc-foot';foot.textContent=Object.entries(x.places).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' · '+fmt(v)).join('  |  ');main.append(name,foot);const track=document.createElement('div');track.className='proc-track';const fill=document.createElement('div');fill.className='proc-fill';fill.style.width=(x.count/max*100)+'%';track.appendChild(fill);const count=document.createElement('span');count.className='proc-value';count.textContent=fmt(x.count);row.append(main,track,count);el.appendChild(row)});
+}
+function renderComplications(){
+ const list=data.complications||[],s=data.summary||{},summary=document.getElementById('compSummary');
+ summary.innerHTML='';[['Recorded complications',s.complicationRecords],['Listed types',list.length]].forEach(([label,value])=>{const chip=document.createElement('span');chip.className='mini-chip';chip.textContent=label+': '+fmt(value);summary.appendChild(chip)});
+ const monthly=Array.from({length:12},(_,i)=>list.reduce((a,c)=>a+Number((c.months||[])[i]||0),0));
+ const maxMonth=Math.max(1,...monthly),monthChart=document.getElementById('compMonthlyChart');monthChart.innerHTML='';
+ monthly.forEach((v,i)=>{const col=document.createElement('div');col.className='mini-month-col';col.title=monthNames[i]+': '+v+' complications';const num=document.createElement('em');num.textContent=v||'';const bar=document.createElement('div');bar.className='mini-month-bar';bar.style.height=(v/maxMonth*95)+'px';const label=document.createElement('small');label.textContent=monthNames[i];col.append(num,bar,label);monthChart.appendChild(col)});
+ const bars=document.getElementById('compBars');bars.innerHTML='';const max=Math.max(1,...list.map(x=>x.count));
+ if(!list.length)bars.innerHTML='<div class="empty">No listed complications recorded.</div>';
+ list.forEach(c=>{const row=document.createElement('div');row.className='comp-bar-row';const name=document.createElement('span');name.textContent=c.name;name.title=c.name;const track=document.createElement('div');track.className='track';const fill=document.createElement('div');fill.className='fill';fill.style.width=(c.count/max*100)+'%';track.appendChild(fill);const n=document.createElement('b');n.textContent=fmt(c.count);row.append(name,track,n);bars.appendChild(row)});
+ renderComplicationGroup();
+}
+function isSawCutterCategory(c){return logTextKey(c&&c.name)==='SAW CUTTER BURN'||logTextKey(c&&c.name).includes('SAW CUTTER BURN')}
+function logTextKey(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim()}
+function getComplicationCategory(raw){
+ const text=logTextKey(raw);if(!text||text==='NO COMPLICATION'||text==='NONE'||text==='NIL'||text==='NA'||text==='N A')return '';
+ const list=data&&data.complications||[];
+ for(const c of list){const key=logTextKey(c.name);if(key&&(text===key||text.includes(key)||key.includes(text)))return c.name}
+ return '';
+}
+function complicationColor(category){
+ // All recognised complications use the same red alert colour.
+ return category ? '#f05e69' : '#58c7b1';
+}
+function renderComplicationGroup(){
+ const el=document.getElementById('complicationList');if(!el)return;el.innerHTML='';
+ const mode=document.getElementById('complicationGroupSelect').value;
+ const list=(data&&data.complications||[]).filter(c=>mode==='saw'?isSawCutterCategory(c):!isSawCutterCategory(c));
+ if(!list.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=mode==='saw'?'No Saw Cutter Burn cases recorded.':'No cast-related complications recorded.';el.appendChild(empty);return}
+ if(mode==='saw'){
+  // Preserve the existing Saw Cutter detail structure: complication > month > case.
+  list.forEach(c=>renderSawCutterCategory(c,el));
+ }else{
+  // Cast-related cases are grouped by complication, then month, then individual case details.
+  list.forEach(c=>{
+   const complication=document.createElement('details');complication.className='comp-group';
+   const compHead=document.createElement('summary');const compName=document.createElement('span');compName.className='comp-type';compName.textContent=c.name;
+   const compCount=document.createElement('span');compCount.className='comp-count';compCount.textContent=fmt(c.count)+' cases';compHead.append(compName,compCount);
+   const compBody=document.createElement('div');compBody.className='comp-group-body';
+   const monthWrap=document.createElement('div');monthWrap.className='comp-list';
+   (c.monthPatients||[]).forEach((cases,i)=>{
+    if(!cases||!cases.length)return;
+    const month=document.createElement('details');month.className='comp-group comp-month';
+    const head=document.createElement('summary');const label=document.createElement('span');label.className='comp-type';label.textContent=monthNames[i];
+    const count=document.createElement('span');count.className='comp-count';count.textContent=fmt(cases.length)+' cases';head.append(label,count);
+    const body=document.createElement('div');body.className='comp-group-body comp-case-list';
+    cases.forEach(item=>{
+     const caseItem={...item,category:c.name};
+     const wrap=document.createElement('details');wrap.className='cast-case';
+     const caseHead=document.createElement('summary');const title=document.createElement('span');title.className='cast-case-title';title.textContent=(item.wch||'WCH not recorded')+' · '+(item.procedure||'Procedure not recorded');
+     const meta=document.createElement('span');meta.className='cast-case-meta';meta.textContent=[item.dateLabel,item.location].filter(Boolean).join(' · ');caseHead.append(title,meta);
+     const detail=document.createElement('div');detail.className='cast-case-timeline';detail.textContent='Open this case to load the patient timeline…';
+     wrap.append(caseHead,detail);wrap.addEventListener('toggle',()=>{if(wrap.open&&!wrap.dataset.loaded){wrap.dataset.loaded='1';loadComplicationPatientTimeline(caseItem.wch,detail)}});
+     body.appendChild(wrap);
+    });
+    month.append(head,body);monthWrap.appendChild(month);
+   });
+   if(!monthWrap.children.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No patient records for this complication.';compBody.appendChild(empty)}else compBody.appendChild(monthWrap);
+   complication.append(compHead,compBody);el.appendChild(complication);
+  });
+
+ }
+}
+function renderSawCutterCategory(c,host){
+ const det=document.createElement('details');det.className='comp-group';
+ const head=document.createElement('summary');const title=document.createElement('span');title.className='comp-type';title.textContent=c.name;const count=document.createElement('span');count.className='comp-count';count.textContent=fmt(c.count);head.append(title,count);
+ const body=document.createElement('div');body.className='comp-group-body';const months=document.createElement('div');months.className='comp-month-list';
+ (c.monthPatients||[]).forEach((items,i)=>{if(!items||!items.length)return;
+  const month=document.createElement('details');month.className='comp-month';const mh=document.createElement('summary');mh.textContent=monthNames[i]+' · '+fmt(items.length)+' cases';
+  const patients=document.createElement('div');patients.className='comp-patient-list';
+  items.forEach(p=>{const row=document.createElement('div');row.className='comp-patient';const w=document.createElement('b');w.textContent=p.wch||'WCH not recorded';const info=document.createElement('span');info.textContent=[p.procedure,p.location].filter(Boolean).join(' · ');const meta=document.createElement('small');meta.className='comp-patient-meta';const date=document.createElement('span');date.textContent=p.dateLabel||'';const staff1=document.createElement('span');staff1.textContent='STAFF 1: '+(p.staff1||'—');const staff2=document.createElement('span');staff2.textContent='STAFF 2: '+(p.staff2||'—');meta.append(date,staff1,staff2);row.append(w,info,meta);patients.appendChild(row)});
+  month.append(mh,patients);months.appendChild(month);
+ });
+ if(!months.children.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No patient records for this category.';body.appendChild(empty)}else body.appendChild(months);
+ det.append(head,body);host.appendChild(det);
+}
+function loadComplicationPatientTimeline(wch,host){
+ if(!wch){host.textContent='WCH number is not available for this case.';return}
+ host.textContent='Loading complete patient timeline…';
+ google.script.run.withSuccessHandler(result=>{
+  host.innerHTML='';const patient=(result&&result.patients||[])[0];
+  if(!patient||!patient.records||!patient.records.length){host.textContent='No patient timeline found in LOGALL.';return}
+  const intro=document.createElement('div');intro.className='case-timeline-intro';intro.textContent=(patient.name||'Patient')+' · '+(patient.wch||wch)+' · '+patient.records.length+' records · chronological';host.appendChild(intro);
+  const track=document.createElement('div');track.className='horizontal-patient-timeline';
+  patient.records.slice().sort((a,b)=>a.timestamp-b.timestamp).forEach(r=>{
+   const category=getComplicationCategory(r.complication);const color=complicationColor(category);
+   const card=document.createElement('article');card.className='horizontal-event';card.style.setProperty('--event-color',color);
+   const date=document.createElement('div');date.className='horizontal-event-date';date.textContent=r.dateLabel||'Date not recorded';
+   const proc=document.createElement('div');proc.className='horizontal-event-procedure';proc.textContent=r.procedure||'Procedure not recorded';
+   const loc=document.createElement('div');loc.className='horizontal-event-line';loc.textContent='LOCATION · '+(r.location||'—');
+   const staff1=document.createElement('div');staff1.className='horizontal-event-line';staff1.textContent='STAFF 1 · '+(r.staff1||'—');
+   const staff2=document.createElement('div');staff2.className='horizontal-event-line';staff2.textContent='STAFF 2 · '+(r.staff2||'—');
+   const comp=document.createElement('div');comp.className='horizontal-event-comp';comp.textContent=category||r.complication||'No complication';
+   card.append(date,proc,loc,staff1,staff2,comp);track.appendChild(card);
+  });
+  host.appendChild(track);
+ }).withFailureHandler(err=>{host.textContent='Unable to load timeline: '+(err&&err.message?err.message:String(err))}).searchLogAllPatientHistory(wch);
+}
+function renderStaffTabs(){const el=document.getElementById('staffMonthTabs');el.innerHTML='';['Yearly',...monthNames].forEach((label,i)=>{const month=i-1;const btn=document.createElement('button');btn.className='month-tab'+(selectedStaffMonth===month?' active':'');btn.textContent=label;btn.onclick=()=>{selectedStaffMonth=month;renderStaffTabs();renderStaff()};el.appendChild(btn)})}
+function renderStaff(){
+ const chart=document.getElementById('staffRoleChart');
+ const el=document.getElementById('staffCategories');
+ chart.innerHTML='';el.innerHTML='';
+ const source=Array.isArray(data.staffCategories)?data.staffCategories:[];
+ const order=['MA','MO','SURGEON'];
+ const sorted=order.map(key=>source.find(x=>String(x.category||'').trim().toUpperCase()===key)).filter(Boolean);
+ const month=selectedStaffMonth;
+ const getCount=(obj)=>month<0?Number(obj.total||obj.count||0):Number((obj.months||[])[month]||0);
+ const roleStats=sorted.map(cat=>{
+  const people=Array.isArray(cat.people)?cat.people:[];
+  return {category:cat.category,count:people.reduce((sum,p)=>sum+getCount(p),0),people};
+ });
+ const maxRole=Math.max(1,...roleStats.map(x=>x.count));
+ roleStats.forEach(r=>{
+  const card=document.createElement('div');card.className='role-chart-card';
+  const head=document.createElement('div');head.className='role-chart-head';
+  const name=document.createElement('span');name.textContent=r.category;
+  const total=document.createElement('strong');total.textContent=fmt(r.count);
+  head.append(name,total);
+  const track=document.createElement('div');track.className='role-chart-track';
+  const fill=document.createElement('div');fill.className='role-chart-fill';fill.style.width=(r.count/maxRole*100)+'%';
+  track.appendChild(fill);card.append(head,track);chart.appendChild(card);
+ });
+ if(!roleStats.length){el.innerHTML='<div class="empty">No staff role data found.</div>';return;}
+ const placeOrder=['ONCALL','WARD','OT','CLINIC','ALL'];
+ const asArray=v=>Array.isArray(v)?v:(v&&typeof v==='object'?Object.values(v):[]);
+ const sumMonths=(target,values)=>asArray(values).forEach((v,i)=>{if(i<12)target[i]+=Number(v||0)});
+ roleStats.forEach(cat=>{
+  const job=document.createElement('details');job.className='category job-detail';
+  const jobHead=document.createElement('summary');jobHead.className='job-summary';
+  const jobName=document.createElement('span');jobName.className='job-name';jobName.textContent=cat.category;
+  const jobCount=document.createElement('strong');jobCount.className='cat-total';jobCount.textContent=fmt(cat.count)+' procedures';
+  const jobToggle=document.createElement('span');jobToggle.className='toggle-hint';jobToggle.textContent='＋';
+  jobHead.append(jobName,jobCount,jobToggle);job.appendChild(jobHead);
+  const peopleWrap=document.createElement('div');peopleWrap.className='job-people';job.appendChild(peopleWrap);el.appendChild(job);
+
+  // One shared place selector belongs to the JOB category, above the staff list.
+  const placeControl=document.createElement('div');placeControl.className='staff-place-selector job-place-selector';
+  const placeLabel=document.createElement('label');placeLabel.textContent='PLACE';
+  const placeSelect=document.createElement('select');placeSelect.className='staff-place-select';
+  placeOrder.forEach(placeName=>{const option=document.createElement('option');option.value=placeName;option.textContent=placeName==='ALL'?'ALL PLACES':' '+placeName;placeSelect.appendChild(option)});
+  placeSelect.value='ALL';placeControl.append(placeLabel,placeSelect);peopleWrap.appendChild(placeControl);
+  const staffList=document.createElement('div');staffList.className='job-staff-list';peopleWrap.appendChild(staffList);
+
+  const preparePerson=(p)=>{
+   const rawPlaces=asArray(p.placeDetails);const normalized={ONCALL:[],CLINIC:[],WARD:[],OT:[]};
+   rawPlaces.forEach(pl=>{const key=String(pl.name||pl.place||'').trim().toUpperCase();let bucket=key;if(key==='WARD11D')bucket='WARD';if(key==='EMOT'||key==='ELOT')bucket='OT';if(normalized[bucket])normalized[bucket].push(pl)});
+   const buildPlace=(placeName,items)=>{
+    const totalMonths=Array(12).fill(0);let total=0;const procMap={};
+    items.forEach(pl=>{total+=Number(pl.count||pl.total||0);sumMonths(totalMonths,pl.months||[]);asArray(pl.procedures).forEach(pr=>{const key=String(pr.name||pr.procedure||'').trim();if(!key)return;if(!procMap[key])procMap[key]={name:key,count:0,months:Array(12).fill(0)};procMap[key].count+=Number(pr.count||pr.total||0);sumMonths(procMap[key].months,pr.months||[])})});
+    return {name:placeName,count:total,months:totalMonths,procedures:Object.values(procMap)};
+   };
+   const map={};Object.keys(normalized).forEach(k=>{map[k]=buildPlace(k,normalized[k])});map.ALL=buildPlace('ALL',Object.keys(normalized).flatMap(k=>normalized[k]));return map;
+  };
+  // Place/procedure details are now generated by Code.gs alongside each
+  // person's totals. Do not re-match display names against LOGALL records here.
+  const people=cat.people.map(p=>({source:p,places:preparePerson(p)}));
+  const renderPeople=()=>{
+   staffList.innerHTML='';const selected=placeSelect.value;
+   const ranked=people.map(x=>({ ...x,visibleCount:getCount(x.places[selected]||{count:0,total:0,months:[]}) }))
+     .filter(x=>x.visibleCount>0).sort((a,b)=>b.visibleCount-a.visibleCount);
+   if(!ranked.length){const none=document.createElement('div');none.className='empty';none.textContent='No '+selected+' activity for this job category in the selected period.';staffList.appendChild(none);return;}
+   ranked.forEach(entry=>{
+    const p=entry.source,pl=entry.places[selected];
+    const person=document.createElement('details');person.className='person-detail staff-person-detail';
+    const personHead=document.createElement('summary');
+    const nm=document.createElement('span');nm.className='person-name';nm.textContent=p.name||'Unnamed staff';
+    const meter=document.createElement('span');meter.className='staff-count-meter';const meterTrack=document.createElement('span');meterTrack.className='staff-count-track';const meterFill=document.createElement('span');meterFill.className='staff-count-fill';const maxStaff=Math.max(1,...ranked.map(x=>x.visibleCount));meterFill.style.width=(entry.visibleCount/maxStaff*100)+'%';meterTrack.appendChild(meterFill);meter.appendChild(meterTrack);
+    const n=document.createElement('span');n.className='person-count';n.textContent=fmt(entry.visibleCount)+' procedures';
+    const personToggle=document.createElement('span');personToggle.className='toggle-hint';personToggle.textContent='＋';
+    personHead.append(nm,meter,n,personToggle);person.appendChild(personHead);
+    const procWrap=document.createElement('div');procWrap.className='staff-person-procs';
+    const procs=(pl.procedures||[]).map(pr=>({...pr,visibleCount:getCount(pr)})).filter(pr=>pr.visibleCount>0).sort((a,b)=>b.visibleCount-a.visibleCount);
+    if(!procs.length){const none=document.createElement('div');none.className='empty';none.textContent='No procedure breakdown available.';procWrap.appendChild(none)}
+    else{const maxProc=Math.max(1,...procs.map(x=>x.visibleCount));procs.forEach(pr=>{const row=document.createElement('div');row.className='staff-proc-row';const label=document.createElement('span');label.textContent=pr.name;const track=document.createElement('div');track.className='track';const fill=document.createElement('div');fill.className='fill';fill.style.width=(pr.visibleCount/maxProc*100)+'%';track.appendChild(fill);const val=document.createElement('b');val.textContent=fmt(pr.visibleCount);row.append(label,track,val);procWrap.appendChild(row)})}
+    person.appendChild(procWrap);staffList.appendChild(person);
+   });
+  };
+  placeSelect.addEventListener('change',renderPeople);renderPeople();
+ });
+}
+function renderPatientHistoryResponse(result){
+ const host=document.getElementById('patientTimelineResults');host.innerHTML='';
+ if(!result||!result.success){document.getElementById('patientSearchStatus').textContent=(result&&result.message)||'No matching patient found.';document.getElementById('recordCount').textContent='0 records';return}
+ const patients=result.patients||[];
+ if(!patients.length){document.getElementById('patientSearchStatus').textContent=result.message||'No matching patient found.';document.getElementById('recordCount').textContent='0 records';return}
+ document.getElementById('patientSearchStatus').textContent=patients.length>1?'Found '+patients.length+' matching patients.':'Patient history loaded.';
+ let total=0;
+ patients.forEach(patient=>{
+  const records=patient.records||[];total+=records.length;
+  const section=document.createElement('section');section.className='patient-match';
+  const title=document.createElement('h3');title.textContent=patient.name||'Patient name not available';
+  const meta=document.createElement('div');meta.className='patient-match-meta';meta.textContent=(patient.wch||'WCH not recorded')+' · '+records.length+' procedure records';section.append(title,meta);
+  const heading=document.createElement('div');heading.className='patient-history-title';heading.innerHTML='<span>COMPLETE PROCEDURE HISTORY</span><span>Latest first</span>';section.appendChild(heading);
+  const timeline=document.createElement('div');timeline.className='records-timeline';
+  if(!records.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No procedure history found in LOGALL.';timeline.appendChild(empty)}
+  records.forEach(r=>{
+   const raw=String(r.complication||'').trim();
+   const category=getComplicationCategory(raw);const hasComp=!!category;
+   const day=document.createElement('div');day.className='timeline-day';
+   const date=document.createElement('div');date.className='timeline-date';date.textContent=r.dateLabel||'Date not recorded';
+   const cases=document.createElement('div');cases.className='timeline-cases';
+   const card=document.createElement('article');card.className='timeline-case'+(hasComp?' has-complication':'');if(hasComp){const color=complicationColor(category);card.style.setProperty('--case-color',color);}
+   const top=document.createElement('div');top.className='timeline-case-top';
+   const proc=document.createElement('div');proc.className='timeline-procedure';proc.textContent=r.procedure||'Procedure not recorded';
+   const wch=document.createElement('div');wch.className='timeline-wch';wch.textContent=r.wch||patient.wch||'WCH not recorded';top.append(proc,wch);
+   const metaRow=document.createElement('div');metaRow.className='timeline-meta';
+   const loc=document.createElement('span');loc.className='timeline-location';loc.textContent=r.location||'Location not recorded';
+   const staff1=document.createElement('span');staff1.innerHTML='<b>STAFF 1:</b> ';staff1.append(document.createTextNode(r.staff1||'—'));
+   const staff2=document.createElement('span');staff2.innerHTML='<b>STAFF 2:</b> ';staff2.append(document.createTextNode(r.staff2||'—'));
+   metaRow.append(loc,staff1,staff2);card.append(top,metaRow);
+   if(hasComp){const comp=document.createElement('div');comp.className='timeline-complication';const label=document.createElement('strong');label.textContent=category||'COMPLICATION';comp.style.borderColor='var(--case-color)';comp.style.color='var(--case-color)';comp.append(label,document.createTextNode(raw));card.appendChild(comp)}else{const no=document.createElement('div');no.className='timeline-no-comp';no.textContent='No complication recorded';card.appendChild(no)}
+   cases.appendChild(card);day.append(date,cases);timeline.appendChild(day);
+  });
+  section.appendChild(timeline);host.appendChild(section);
+ });
+ document.getElementById('recordCount').textContent=fmt(total)+' records';
+}
+function searchPatientHistory(){
+ const input=document.getElementById('patientSearch');const query=(input.value||'').trim();
+ const status=document.getElementById('patientSearchStatus');const button=document.getElementById('patientSearchButton');
+ const host=document.getElementById('patientTimelineResults');
+ if(!query){status.textContent='Enter a patient name or WCH number.';host.innerHTML='';return}
+ status.textContent='Searching complete patient history…';host.innerHTML='';button.disabled=true;button.textContent='Searching…';
+ google.script.run.withSuccessHandler(result=>{button.disabled=false;button.textContent='Search';renderPatientHistoryResponse(result)}).withFailureHandler(error=>{button.disabled=false;button.textContent='Search';status.textContent=error&&error.message?error.message:String(error)}).searchLogAllPatientHistory(query);
+}
+document.addEventListener('DOMContentLoaded',()=>{init();const input=document.getElementById('patientSearch');if(input)input.addEventListener('keydown',e=>{if(e.key==='Enter')searchPatientHistory()})});
+</script>
+<div id="clinicWrapPasswordModal" class="cw-password-backdrop" aria-hidden="true">
+  <section class="cw-password-dialog" role="dialog" aria-modal="true" aria-labelledby="cwPasswordTitle">
+    <button class="cw-password-close" type="button" onclick="closeClinicWrapPrompt()" aria-label="Close">×</button>
+    <div class="cw-password-icon" aria-hidden="true">✦</div>
+    <h2 id="cwPasswordTitle">Clinic Wrap</h2>
+    <p>Enter the access password to continue.</p>
+    <form id="cwPasswordForm" onsubmit="submitClinicWrapPassword(event)">
+      <input id="cwPasswordInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter password" aria-label="Password" required>
+      <div id="cwPasswordError" class="cw-password-error" role="alert"></div>
+      <button id="cwPasswordSubmit" type="submit">Continue</button>
+    </form>
+  </section>
+</div>
+<style>
+.cw-password-backdrop{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(2,10,18,.72);backdrop-filter:blur(5px)}
+.cw-password-backdrop.show{display:flex}
+.cw-password-dialog{position:relative;width:min(360px,100%);padding:27px 24px 23px;border:1px solid #42627b;border-radius:14px;background:linear-gradient(145deg,#1b334a,#102235);box-shadow:0 24px 70px rgba(0,0,0,.45);text-align:center;color:#e8f4ff;animation:cwDialogIn .2s ease-out}
+@keyframes cwDialogIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.cw-password-close{position:absolute;right:12px;top:8px;border:0;background:transparent;color:#a9bfd2;font-size:24px;cursor:pointer}
+.cw-password-icon{width:42px;height:42px;margin:0 auto 12px;display:grid;place-items:center;border:1px solid #4c829b;border-radius:12px;background:#24465b;color:#9ee5ef;font-size:20px}
+.cw-password-dialog h2{margin:0 0 6px;font-size:19px;color:#f0f8ff}
+.cw-password-dialog p{margin:0 0 17px;color:#a9bfd2;font-size:12px}
+.cw-password-dialog input{width:100%;padding:12px 13px;border:1px solid #45647e;border-radius:8px;background:#0d1d2c;color:#f2f8ff;font-size:15px;letter-spacing:2px;text-align:center}
+.cw-password-dialog input:focus{border-color:#70c9e5;outline:2px solid rgba(112,201,229,.16)}
+.cw-password-dialog form>button{width:100%;margin-top:12px;padding:11px;border:1px solid #5cabc5;border-radius:8px;background:linear-gradient(100deg,#267e9b,#3476a9);color:white;font-weight:800;cursor:pointer}
+.cw-password-dialog form>button:disabled{opacity:.55;cursor:wait}
+.cw-password-error{min-height:16px;margin-top:7px;color:#ff9c9c;font-size:11px}
+@media(prefers-reduced-motion:reduce){.cw-password-dialog{animation:none}}
+</style>
+<script>
+function openClinicWrapPrompt(){
+  const modal=document.getElementById('clinicWrapPasswordModal');
+  const input=document.getElementById('cwPasswordInput');
+  const error=document.getElementById('cwPasswordError');
+  if(!modal||!input)return;
+  error.textContent='';
+  input.value='';
+  modal.classList.add('show');
+  modal.setAttribute('aria-hidden','false');
+  setTimeout(()=>input.focus(),40);
+}
+function closeClinicWrapPrompt(){
+  const modal=document.getElementById('clinicWrapPasswordModal');
+  if(!modal)return;
+  modal.classList.remove('show');
+  modal.setAttribute('aria-hidden','true');
+}
+function submitClinicWrapPassword(event){
+  event.preventDefault();
+  const input=document.getElementById('cwPasswordInput');
+  const button=document.getElementById('cwPasswordSubmit');
+  const error=document.getElementById('cwPasswordError');
+  const password=input.value;
+  if(!password)return;
+  button.disabled=true;
+  button.textContent='Checking…';
+  error.textContent='';
+  google.script.run
+    .withSuccessHandler(function(result){
+      button.disabled=false;
+      button.textContent='Continue';
+      if(result&&result.success&&result.token){
+        const homeLink=document.querySelector('.page-nav-link[href*="/exec"]');
+        const target=new URL(homeLink?homeLink.href:window.top.location.href);
+        target.searchParams.set('page','wrap');
+        target.searchParams.set('token',result.token);
+        window.top.location.href=target.toString();
+      }else{
+        error.textContent='Incorrect password. Please try again.';
+        input.value='';
+        input.focus();
+      }
+    })
+    .withFailureHandler(function(err){
+      button.disabled=false;
+      button.textContent='Continue';
+      error.textContent=(err&&err.message)?err.message:'Unable to verify password. Please try again.';
+    })
+    .verifyClinicWrapPassword(password);
+}
+document.addEventListener('keydown',function(event){
+  if(event.key==='Escape')closeClinicWrapPrompt();
+});
+document.addEventListener('click',function(event){
+  const modal=document.getElementById('clinicWrapPasswordModal');
+  if(modal&&event.target===modal)closeClinicWrapPrompt();
+});
+</script>
+
+<script id="klikNikThemeController">
+(function(){
+ const KEY='klikNikTheme',themes=[{id:'dark',label:'Dark · Pink'},{id:'light',label:'Light · Clinical'},{id:'dark-gold',label:'Dark · Gold'}];
+ function applyTheme(theme){
+  if(!themes.some(t=>t.id===theme))theme='dark';
+  document.documentElement.setAttribute('data-theme',theme);
+  try{localStorage.setItem(KEY,theme)}catch(e){}
+  document.querySelectorAll('#kliknikThemeDock button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===theme)));
+ }
+ function mount(){
+  if(document.getElementById('kliknikThemeDock'))return;
+  const bottom=document.querySelector('.hero-bottom');if(!bottom)return;
+  const control=bottom.querySelector('.control'),dock=document.createElement('div');dock.id='kliknikThemeDock';dock.setAttribute('aria-label','Choose display theme');
+  const label=document.createElement('span');label.className='kn-theme-label';label.textContent='THEME';dock.appendChild(label);
+  themes.forEach(t=>{const b=document.createElement('button');b.type='button';b.dataset.theme=t.id;b.textContent=t.label;b.addEventListener('click',()=>applyTheme(t.id));dock.appendChild(b)});
+  if(control)bottom.insertBefore(dock,control);else bottom.appendChild(dock);
+  let saved='dark';try{saved=localStorage.getItem(KEY)||'dark'}catch(e){}applyTheme(saved);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();
+</script>
+</body></html>
+
+
+
+
+
+
+
+
