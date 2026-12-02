@@ -1,0 +1,353 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top"><meta charset="UTF-8">
+  <script>
+    (function(){try{var t=localStorage.getItem('klikNikTheme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Klik Nik — WARD / EMOT / ELOT</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090b10;--panel:#151923;--line:#303644;--text:#f4f5f7;--muted:#9ca5b5;--accent:#d94652;--input:#0d1017}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px 14px 32px;background:radial-gradient(ellipse at top right,#54151d55,transparent 45%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .wrap{width:min(100%,1440px);margin:auto}.workspace{display:grid;grid-template-columns:minmax(340px,1fr) minmax(360px,1fr);gap:16px;align-items:start}.workspace>.card,.workspace>.history-panel{min-width:0}.workspace>.history-panel{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#ef4444,#991b1b);font-size:21px}.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#f87171;font-weight:900}h1{font-size:clamp(22px,4vw,29px);margin:3px 0 0;letter-spacing:-.03em}.back{border:1px solid #414653;border-radius:10px;padding:10px 12px;color:#d9deea;background:#171a22;font-weight:800;cursor:pointer}
+    .intro{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 16px}.switch{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border:1px solid #353b49;background:#10131a;border-radius:14px;margin-bottom:16px}.switch button{min-height:46px;border:0;border-radius:10px;background:transparent;color:#aab2c0;font-weight:900;font-size:13px;cursor:pointer}.switch button.active{background:linear-gradient(135deg,#ef4444,#991b1b);color:white;box-shadow:0 5px 16px #dc262633}.card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#171b25,#10131a);padding:clamp(16px,3vw,24px)}.cardhead{padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #303644}.cardhead h2{font-size:16px;margin:0 0 4px}.cardhead p{font-size:11px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}.field{min-width:0}.full{grid-column:1/-1}label{display:block;font-size:11px;font-weight:850;letter-spacing:.04em;color:#d9deea;margin-bottom:7px}.req{color:#fb6666}.opt{font-size:9px;color:#9ca5b5;margin-left:4px}input,select,textarea{width:100%;min-height:46px;border:1px solid #343a48;border-radius:11px;background:var(--input);color:var(--text);padding:11px 12px;font:inherit;font-size:14px;outline:none}input:focus,select:focus,textarea:focus{border-color:#ef4444;box-shadow:0 0 0 3px #ef444422}input[type=date],select{color-scheme:dark}textarea{min-height:88px;resize:vertical;line-height:1.5}.hint{font-size:10px;color:#818b9d;margin:6px 1px 0;line-height:1.4}.actions{display:flex;gap:9px;margin-top:20px}.submit,.cancel{flex:1;min-height:48px;border:0;border-radius:12px;color:white;font-weight:900;font-size:13px;cursor:pointer}.submit{background:linear-gradient(135deg,#ef4444,#b91c1c)}.cancel{background:#272d39;border:1px solid #424958}.submit:disabled{opacity:.55;cursor:wait}.status{display:none;margin-top:13px;padding:11px 12px;border-radius:11px;font-size:12px;font-weight:750;line-height:1.5}.status.success{display:block;background:#10271e;border:1px solid #286447;color:#9ce7bc}.status.error{display:block;background:#32171a;border:1px solid #7f2c34;color:#ffb1b1}
+    /* HISTORY */
+    .history-panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#171b25,#10131a);padding:clamp(14px,3vw,20px)}
+    .history-quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .history-quick button,.history-filters button{border:1px solid #394151;background:#11151e;color:#cbd2df;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer}
+    .history-quick button.active,.history-filters button.active{background:#7f1d2a;border-color:#b93845;color:white}
+    .history-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .history-panel label{font-size:10px;color:#cbd2df}
+    .history-searchrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+    .history-searchrow button{border:0;border-radius:10px;background:linear-gradient(135deg,#ef4444,#991b1b);color:white;padding:0 18px;font-weight:900;cursor:pointer}
+    .history-filters{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+    .history-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin-bottom:8px}
+    .history-summary strong{color:var(--text);font-size:18px}
+    .history-day{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#fca5a5;font-weight:900;margin:18px 2px 8px}
+    .history-record{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid #303644;background:#11151e;color:var(--text);border-radius:12px;padding:12px;margin:7px 0;cursor:pointer}
+    .history-dot{width:9px;height:9px;border-radius:50%;background:#ef4444;flex:none}
+    .history-recordmain{min-width:0;flex:1}.history-procedure{font-size:13px;font-weight:850;overflow-wrap:anywhere}.history-meta{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.45}
+    .history-tag{font-size:9px;font-weight:900;border:1px solid #485163;color:#cbd5e1;border-radius:7px;padding:5px 7px;white-space:nowrap}
+    .history-empty{padding:26px 12px;text-align:center;color:var(--muted);font-size:13px}.history-error{color:#ffaaaa}
+    .history-modalback{display:none;position:fixed;inset:0;background:#000a;z-index:20;padding:18px;align-items:center;justify-content:center}
+    .history-modalback.show{display:flex}.history-modal{width:min(100%,520px);max-height:85vh;overflow:auto;border:1px solid #414958;border-radius:17px;background:#171b25;padding:18px;box-shadow:0 20px 70px #0009}
+    .history-modalhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.history-modalhead h2{font-size:17px;margin:0}
+    .history-close{border:1px solid #414958;background:#252b37;color:white;border-radius:9px;padding:7px 10px;cursor:pointer}
+    .history-detail{padding:10px 0;border-bottom:1px solid #303644}.history-detail:last-child{border:0}.history-detail small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:850;margin-bottom:4px}.history-detail div{font-size:13px;overflow-wrap:anywhere}
+    .hidden{display:none!important}
+    @media(max-width:900px){.workspace{grid-template-columns:1fr}.workspace>.history-panel{position:static;max-height:none;overflow:visible}}
+    @media(max-width:560px){body{padding:15px 10px 25px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.top{align-items:flex-start}.back{font-size:11px;padding:9px 10px}.switch button{font-size:11px;min-height:43px;padding:4px}.history-fields{grid-template-columns:1fr}.history-searchrow{grid-template-columns:1fr}.history-searchrow button{min-height:43px}.history-record{padding:11px}.history-tag{font-size:8px}}
+
+    /* KLIK NIK SHARED THEME SYSTEM */
+    :root{--kn-bg:#090b10;--kn-panel:#151923;--kn-panel2:#10141d;--kn-line:#394151;--kn-text:#f4f5f7;--kn-muted:#9ca5b5;--kn-accent:#ec4899;--kn-accent2:#be185d;--kn-input:#0d1017;--kn-soft:#211522}
+    html[data-theme="light"]{color-scheme:light;--kn-bg:#f2f5f9;--kn-panel:#ffffff;--kn-panel2:#f8fafc;--kn-line:#cbd5e1;--kn-text:#172033;--kn-muted:#64748b;--kn-accent:#0f766e;--kn-accent2:#115e59;--kn-input:#ffffff;--kn-soft:#e6f4f1}
+    html[data-theme="dark-gold"]{color-scheme:dark;--kn-bg:#100f0b;--kn-panel:#1d1a12;--kn-panel2:#17140e;--kn-line:#55482a;--kn-text:#f8f1df;--kn-muted:#b8aa88;--kn-accent:#d6a84b;--kn-accent2:#9a7025;--kn-input:#14120d;--kn-soft:#302614}
+    html[data-theme="dark"],html[data-theme="light"],html[data-theme="dark-gold"]{background:var(--kn-bg);color:var(--kn-text)}
+    body{background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--kn-accent) 16%,transparent),transparent 48%),var(--kn-bg);color:var(--kn-text)}
+    .card,.history-panel{background:linear-gradient(160deg,var(--kn-panel),var(--kn-panel2));border-color:var(--kn-line);box-shadow:0 14px 36px #00000012}
+    .cardhead{border-color:var(--kn-line)}.cardhead h2,label{color:var(--kn-text)}
+    .eyebrow,.history-day{color:var(--kn-accent)}
+    .switch{background:var(--kn-panel2);border-color:var(--kn-line)}
+    .switch button{color:var(--kn-muted)}
+    .switch button.active,.history-quick button.active,.history-filters button.active{background:linear-gradient(135deg,var(--kn-accent),var(--kn-accent2));border-color:var(--kn-accent);color:#fff}
+    .switch button.active{box-shadow:0 6px 18px color-mix(in srgb,var(--kn-accent) 24%,transparent)}
+    input,select,textarea{background:var(--kn-input);border-color:var(--kn-line);color:var(--kn-text)}
+    input:focus,select:focus,textarea:focus{border-color:var(--kn-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--kn-accent) 18%,transparent)}
+    input[type=date],select{color-scheme:inherit}
+    .submit,.history-searchrow button{background:linear-gradient(135deg,var(--kn-accent),var(--kn-accent2))}
+    .cancel,.back,.history-close{background:var(--kn-panel2);border-color:var(--kn-line);color:var(--kn-text)}
+    .history-quick button,.history-filters button,.history-record{background:var(--kn-panel2);border-color:var(--kn-line);color:var(--kn-text)}
+    .history-record{transition:transform .16s ease,border-color .16s ease,background .16s ease}
+    .history-record:hover{transform:translateY(-1px);border-color:var(--kn-accent)}
+    .history-dot{background:var(--kn-accent)}
+    .history-tag{border-color:var(--kn-line);color:var(--kn-muted)}
+    .history-modal{background:var(--kn-panel);border-color:var(--kn-line);color:var(--kn-text)}
+    .history-detail{border-color:var(--kn-line)}
+    .history-modalback{backdrop-filter:blur(5px)}
+    .top-actions{display:flex;align-items:center;gap:8px;position:relative}
+    .theme-wrap{position:relative}
+    .theme-trigger{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--kn-line);border-radius:11px;background:var(--kn-panel2);color:var(--kn-muted);font-size:17px;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+    .theme-trigger:hover,.theme-trigger[aria-expanded="true"]{border-color:var(--kn-accent);color:var(--kn-accent)}
+    .theme-menu{position:absolute;right:0;top:calc(100% + 9px);z-index:30;width:178px;padding:7px;border:1px solid var(--kn-line);border-radius:13px;background:var(--kn-panel);box-shadow:0 14px 35px #0005;display:grid;gap:4px}
+    .theme-menu[hidden]{display:none}
+    .theme-choice{display:flex;align-items:center;gap:9px;width:100%;border:1px solid transparent;background:transparent;color:var(--kn-text);border-radius:9px;padding:9px 10px;text-align:left;font-size:12px;font-weight:750;cursor:pointer}
+    .theme-choice:hover{background:var(--kn-panel2)}
+    .theme-choice[aria-pressed="true"]{border-color:var(--kn-accent);background:var(--kn-soft);color:var(--kn-accent)}
+    .theme-swatch{width:10px;height:10px;border-radius:50%;background:#ec4899;box-shadow:0 0 0 3px #ec489922;flex:none}
+    .theme-choice[data-theme-choice="light"] .theme-swatch{background:#0f766e;box-shadow:0 0 0 3px #0f766e22}
+    .theme-choice[data-theme-choice="dark-gold"] .theme-swatch{background:#d6a84b;box-shadow:0 0 0 3px #d6a84b22}
+    .history-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 14px}
+    .history-stat{padding:10px;border:1px solid var(--kn-line);border-radius:12px;background:var(--kn-panel2);min-width:0}
+    .history-stat span{display:block;font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--kn-muted);font-weight:900}
+    .history-stat strong{display:block;font-size:20px;margin-top:4px;color:var(--kn-text)}
+    .history-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+    .history-tools h2{font-size:15px;margin:0}
+    .history-toggle{display:none;border:1px solid var(--kn-line);background:var(--kn-panel);color:var(--kn-text);border-radius:10px;padding:10px 12px;font-weight:850}
+    .field{animation:fieldIn .28s ease both}
+    @keyframes fieldIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:560px){.history-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.history-toggle{display:block}.history-panel.mobile-collapsed .history-content{display:none}.actions{position:sticky;bottom:8px;z-index:5;padding:8px;border:1px solid var(--kn-line);border-radius:14px;background:color-mix(in srgb,var(--kn-panel) 92%,transparent);backdrop-filter:blur(12px)}}
+    .batch-panel{margin-top:16px;padding:13px;border:1px solid var(--kn-line);border-radius:14px;background:var(--kn-panel2)}
+    .batch-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.batch-head strong{font-size:13px}.batch-count{font-size:11px;color:var(--kn-muted)}
+    .batch-list{display:grid;gap:7px}.batch-empty{font-size:11px;color:var(--kn-muted);padding:9px 2px}
+    .batch-item{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--kn-line);border-radius:10px;background:var(--kn-panel)}.batch-item-main{flex:1;min-width:0}.batch-item-title{font-size:12px;font-weight:850;overflow-wrap:anywhere}.batch-item-meta{font-size:10px;color:var(--kn-muted);margin-top:3px;line-height:1.4}.batch-remove{border:1px solid var(--kn-line);background:var(--kn-panel2);color:var(--kn-muted);border-radius:8px;min-width:34px;min-height:34px;font-weight:900;cursor:pointer}.batch-actions{display:flex;gap:8px;margin-top:11px}.batch-add,.batch-submit,.batch-clear{min-height:43px;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:900;cursor:pointer}.batch-add{flex:1;border:1px solid var(--kn-accent);background:var(--kn-soft);color:var(--kn-accent)}.batch-submit{flex:1;border:0;background:linear-gradient(135deg,var(--kn-accent),var(--kn-accent2));color:#fff}.batch-clear{border:1px solid var(--kn-line);background:var(--kn-panel);color:var(--kn-muted)}.batch-add:disabled,.batch-submit:disabled,.batch-clear:disabled{opacity:.5;cursor:not-allowed}.batch-progress{font-size:11px;color:var(--kn-muted);margin-top:9px;line-height:1.5}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+    /* MONTHLY CLINICAL ACTIVITY CALENDAR */
+    .calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0}
+    .calendar-month{font-size:14px;font-weight:900;letter-spacing:-.02em;text-align:center;flex:1}
+    .calendar-nav,.view-switch button{border:1px solid var(--kn-line);background:var(--kn-panel2);color:var(--kn-text);border-radius:9px;min-width:34px;min-height:34px;padding:6px 9px;font-weight:850;cursor:pointer}
+    .calendar-nav:hover,.view-switch button.active{border-color:var(--kn-accent);color:var(--kn-accent);background:var(--kn-soft)}
+    .view-switch{display:flex;gap:6px}.view-switch button{font-size:11px;min-height:34px;padding:7px 11px}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:7px}
+    .calendar-weekday{text-align:center;font-size:8px;text-transform:uppercase;letter-spacing:.05em;color:var(--kn-muted);font-weight:900;padding:3px 0}
+    .calendar-day{position:relative;min-width:0;min-height:58px;border:1px solid var(--kn-line);border-radius:9px;background:var(--kn-panel2);color:var(--kn-text);padding:5px 4px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:border-color .15s,background .15s}
+    .calendar-day:hover{border-color:var(--kn-accent)}.calendar-day.outside{opacity:.35}.calendar-day.selected{border:2px solid var(--kn-accent);background:var(--kn-soft);padding:4px 3px}.calendar-day.today .day-number{color:var(--kn-accent);font-weight:1000}
+    .day-top{display:flex;justify-content:space-between;align-items:center;gap:3px}.day-number{font-size:10px;font-weight:850}.day-count{font-size:7px;color:var(--kn-muted);font-weight:900}
+    .day-icons{display:flex;flex-wrap:wrap;gap:2px;align-content:flex-start}.procedure-icon{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;background:color-mix(in srgb,var(--kn-accent) 13%,var(--kn-panel));color:var(--kn-accent);font-size:9px;font-weight:900}.more-icons{font-size:7px;color:var(--kn-muted);align-self:center}
+    .calendar-legend{display:flex;gap:8px;flex-wrap:wrap;margin:7px 0 10px;color:var(--kn-muted);font-size:9px}.calendar-legend span{display:flex;align-items:center;gap:5px}
+    .selected-day-panel{border-top:1px solid var(--kn-line);margin-top:10px;padding-top:10px}.selected-day-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.selected-day-head h3{font-size:13px;margin:0}.selected-day-head span{font-size:10px;color:var(--kn-muted)}
+    @media(max-width:560px){.calendar-grid{gap:2px}.calendar-day{min-height:49px;padding:4px 2px;border-radius:7px;gap:2px}.calendar-day.selected{padding:3px 1px}.procedure-icon{width:13px;height:13px;font-size:8px;border-radius:3px}.day-number{font-size:9px}.day-count{font-size:6px}.calendar-month{font-size:13px}.calendar-legend{gap:6px;margin:6px 0 8px}.calendar-nav{min-width:31px;min-height:31px;padding:5px 7px}.calendar-weekday{font-size:7px}}
+
+  </style>
+</head>
+<body><main class="wrap">
+  <header class="top"><div class="brand"><div class="logo">✚</div><div><div class="eyebrow">Klik Nik • Page 4</div><h1>WARD / EMOT / ELOT</h1></div></div><div class="top-actions"><div class="theme-wrap" id="themeWrap"><button class="theme-trigger" id="themeToggle" type="button" aria-label="Change appearance" aria-haspopup="true" aria-expanded="false" title="Appearance">◐</button><div class="theme-menu" id="themeMenu" role="group" aria-label="Choose appearance" hidden><button type="button" class="theme-choice" data-theme-choice="dark" aria-pressed="false"><span class="theme-swatch"></span>Dark Pink</button><button type="button" class="theme-choice" data-theme-choice="light" aria-pressed="false"><span class="theme-swatch"></span>Light Clinical</button><button type="button" class="theme-choice" data-theme-choice="dark-gold" aria-pressed="false"><span class="theme-swatch"></span>Dark Gold</button></div></div><button class="back" id="backButton" type="button">← Census</button></div></header>
+  <p class="intro" id="pageIntro">Select WARD, EMOT or ELOT, complete the entry and submit. Keep the History panel open to check previous records while filling the form.</p>
+  <button class="history-toggle" id="historyToggle" type="button" aria-expanded="true">Show / hide History</button>
+  <nav class="switch" aria-label="Page sections">
+    <button type="button" class="active" data-view="WARD" aria-pressed="true">WARD</button>
+    <button type="button" data-view="EMOT" aria-pressed="false">EMOT</button>
+    <button type="button" data-view="ELOT" aria-pressed="false">ELOT</button>
+  </nav>
+  <div class="workspace">
+  <section class="card" id="entryCard"><div class="cardhead"><h2 id="destinationHeading">WARD · WARD11D</h2><p>Record details for the selected destination sheet.</p></div>
+    <form id="entryForm"><div class="grid">
+      <div class="field"><label for="date">DATE <span class="req">*</span></label><input id="date" name="date" type="date" required></div>
+      <div class="field"><label for="procedure">PROCEDURE <span class="req">*</span></label><select id="procedure" name="procedure" required><option value="">Loading…</option></select></div>
+      <div class="field"><label for="ma1">MA-1 <span class="req">*</span></label><select id="ma1" name="ma1" required><option value="">Select MA-1</option></select></div>
+      <div class="field"><label for="ma2">MA-2 <span class="opt">OPTIONAL</span></label><select id="ma2" name="ma2"><option value="">— None —</option></select></div>
+      <div class="field"><label for="ma3">MA-3 <span class="opt">OPTIONAL</span></label><select id="ma3" name="ma3"><option value="">— None —</option></select></div>
+      <div class="field"><label for="mo">MO <span class="opt">OPTIONAL</span></label><select id="mo" name="mo"><option value="">— None —</option></select></div>
+      <div class="field"><label for="wch">WCH <span class="opt">OPTIONAL</span></label><input id="wch" name="wch" type="text" inputmode="numeric" maxlength="7" placeholder="7 digits"></div>
+      <div class="field"><label for="complication">COMPLICATION <span class="opt">OPTIONAL</span></label><select id="complication" name="complication"><option value="">— None —</option></select></div>
+    </div>
+    <div class="batch-actions"><button class="batch-add" id="addToQueueButton" type="submit">＋ ADD ENTRY TO QUEUE</button><button class="cancel" type="reset">CLEAR FORM</button></div>
+    <section class="batch-panel" aria-label="Pending entries"><div class="batch-head"><strong>Submission queue</strong><span class="batch-count" id="batchCount">0 entries</span></div><div class="batch-list" id="batchList"><div class="batch-empty">No entries added yet. Complete the form and add an entry.</div></div><div class="batch-actions"><button class="batch-submit" id="submitButton" type="button" disabled>SUBMIT ALL (0) ↗</button><button class="batch-clear" id="clearQueueButton" type="button" disabled>Clear queue</button></div><div class="batch-progress" id="batchProgress" aria-live="polite"></div></section>
+    <div class="status" id="status" role="status" aria-live="polite"></div></form>
+  </section>
+
+  <section class="history-panel" id="historyPanel">
+    <div class="history-tools"><h2>Clinical History</h2><div class="view-switch" role="group" aria-label="History view"><button type="button" id="calendarViewButton" class="active" aria-pressed="true">Calendar</button><button type="button" id="listViewButton" aria-pressed="false">List</button></div></div>
+    <div class="history-searchrow"><input id="historySearch" type="search" placeholder="Search patient name or WCH number"><button id="historySearchButton" type="button">SEARCH</button></div>
+    <div class="history-stats" aria-label="Monthly history summary"><div class="history-stat"><span>Total</span><strong id="statTotal">—</strong></div><div class="history-stat"><span>WARD</span><strong id="statWard">—</strong></div><div class="history-stat"><span>EMOT</span><strong id="statEmot">—</strong></div><div class="history-stat"><span>ELOT</span><strong id="statElot">—</strong></div></div>
+    <nav class="history-filters" id="historyFilters"><button class="active" data-history-category="All">All</button><button data-history-category="Clinic">Clinic</button><button data-history-category="OnCall">OnCall</button><button data-history-category="Ward">Ward</button><button data-history-category="EMOT">EMOT</button><button data-history-category="ELOT">ELOT</button></nav>
+    <div id="calendarView">
+      <div class="calendar-toolbar"><button class="calendar-nav" id="prevMonth" type="button" aria-label="Previous month">‹</button><div class="calendar-month" id="calendarMonthLabel">Month Year</div><button class="calendar-nav" id="nextMonth" type="button" aria-label="Next month">›</button><button class="calendar-nav" id="calendarToday" type="button">Today</button></div>
+      <div class="calendar-grid" id="calendarGrid" aria-label="Monthly procedure calendar"></div>
+      <div class="calendar-legend"><span><b class="procedure-icon">▤</b> Casting</span><span><b class="procedure-icon">✚</b> Surgery</span><span><b class="procedure-icon">◎</b> Assessment / other</span><span>Numbers show records per day</span></div>
+      <div class="selected-day-panel"><div class="selected-day-head"><h3 id="selectedDayTitle">Select a date</h3><span id="selectedDayCount"></span></div><div id="selectedDayRecords" class="history-empty">Select a date to view its records.</div></div>
+    </div>
+    <div id="listView" class="hidden"><div class="history-summary"><span>Matching records</span><strong id="historyCount">—</strong></div><div id="historyRecords" class="history-empty">Loading records…</div></div>
+  </section>
+  </div>
+</main>
+
+<div class="history-modalback" id="historyModalBack" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+  <div class="history-modal">
+    <div class="history-modalhead"><h2 id="historyModalTitle">Record details</h2><button class="history-close" id="historyCloseModal" type="button">Close</button></div>
+    <div id="historyModalContent"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const destinations={WARD:'WARD11D',EMOT:'EMOT',ELOT:'ELOT'};
+  let selectedDestination='WARD';
+  let activeView='WARD';
+  const $=id=>document.getElementById(id);
+  const form=$('entryForm'), status=$('status'), submit=$('submitButton');
+  const themeKey='klikNikTheme';
+  function applyTheme(theme){
+    const allowed=['dark','light','dark-gold'];
+    const value=allowed.includes(theme)?theme:'dark';
+    document.documentElement.setAttribute('data-theme',value);
+    try{localStorage.setItem(themeKey,value);}catch(e){}
+    document.querySelectorAll('[data-theme-choice]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===value)));
+  }
+  const themeMenu=$('themeMenu'),themeToggle=$('themeToggle');
+  function closeThemeMenu(){themeMenu.hidden=true;themeToggle.setAttribute('aria-expanded','false');}
+  themeToggle.addEventListener('click',()=>{const open=themeMenu.hidden;themeMenu.hidden=!open;themeToggle.setAttribute('aria-expanded',String(open));});
+  document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>{applyTheme(button.dataset.themeChoice);closeThemeMenu();}));
+  document.addEventListener('click',event=>{if(!$('themeWrap').contains(event.target))closeThemeMenu();});
+  applyTheme(document.documentElement.getAttribute('data-theme')||'dark');
+  function setTodayIfEmpty(){if(!$('date').value){const now=new Date();$('date').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');}}
+  setTodayIfEmpty();
+  $('historyToggle').addEventListener('click',()=>{
+    const panel=$('historyPanel'),collapsed=panel.classList.toggle('mobile-collapsed');
+    $('historyToggle').setAttribute('aria-expanded',String(!collapsed));
+    $('historyToggle').textContent=collapsed?'Show History':'Hide History';
+  });
+
+
+  function showStatus(message,type){status.textContent=message;status.className='status '+type;}
+  function fillSelect(id,values,placeholder){const el=$(id);el.innerHTML='';const first=document.createElement('option');first.value='';first.textContent=placeholder;el.appendChild(first);(values||[]).forEach(value=>{const o=document.createElement('option');o.value=value;o.textContent=value;el.appendChild(o);});}
+
+  function setView(view){
+    activeView=view;
+    selectedDestination=view;
+    document.querySelectorAll('.switch button').forEach(button=>{
+      const active=button.dataset.view===view;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+    $('destinationHeading').textContent=selectedDestination+' · '+destinations[selectedDestination];
+    $('entryCard').setAttribute('data-destination',selectedDestination);
+    status.className='status';
+    $('pageIntro').textContent='Select WARD, EMOT or ELOT, complete the entry and submit. Use the History panel beside or below the form to check previous records.';
+  }
+  document.querySelectorAll('.switch button').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.view)));
+
+  $('backButton').addEventListener('click',()=>{window.top.location.href='https://script.google.com/macros/s/AKfycbxXazvd5XBuWPESd1qh3E46ww8j__Rouw_gpdX-JDbY6AT0QXaOMs5nwNuCpZixMuPl/exec';});
+
+  google.script.run.withSuccessHandler(data=>{
+    fillSelect('procedure',data.procedures,'Select procedure');
+    ['ma1','ma2','ma3'].forEach(id=>fillSelect(id,data.maNames,id==='ma1'?'Select MA-1':'— None —'));
+    fillSelect('mo',data.moNames,'— None —');
+    fillSelect('complication',data.complications,'— None —');
+  }).withFailureHandler(error=>showStatus(error.message||String(error),'error')).getWardEmotFormOptions();
+
+  $('wch').addEventListener('input',()=>{$('wch').value=$('wch').value.replace(/\\D/g,'').slice(0,7);});
+  // MULTI-ENTRY QUEUE — each queued item is sent through the existing
+  // single-entry backend in sequence, so no backend or sheet mapping changes are needed.
+  const pendingEntries=[];
+  let batchBusy=false;
+  function collectEntry(){
+    return {destination:selectedDestination,date:$('date').value,procedure:$('procedure').value,ma1:$('ma1').value,ma2:$('ma2').value,ma3:$('ma3').value,mo:$('mo').value,wch:$('wch').value,complication:$('complication').value};
+  }
+  function resetForNextEntry(){
+    $('procedure').value='';$('wch').value='';$('complication').value='';
+    // Keep date and staff selections to make entering several cases faster.
+    $('procedure').focus();
+  }
+  function renderQueue(){
+    $('batchCount').textContent=pendingEntries.length+' entr'+(pendingEntries.length===1?'y':'ies');
+    $('submitButton').textContent='SUBMIT ALL ('+pendingEntries.length+') ↗';
+    $('submitButton').disabled=batchBusy||pendingEntries.length===0;
+    $('clearQueueButton').disabled=batchBusy||pendingEntries.length===0;
+    $('addToQueueButton').disabled=batchBusy;
+    $('batchList').innerHTML=pendingEntries.length?pendingEntries.map((entry,index)=>{
+      const staff=[entry.ma1,entry.ma2,entry.ma3,entry.mo].filter(Boolean).join(' · ');
+      const patient=entry.wch?'WCH '+entry.wch:'No WCH number';
+      return '<div class="batch-item"><div class="batch-item-main"><div class="batch-item-title">'+(index+1)+'. '+historySafe(entry.procedure)+'</div><div class="batch-item-meta">'+historySafe(entry.destination)+' · '+historySafe(entry.date)+' · '+historySafe(patient)+(staff?' · '+historySafe(staff):'')+'</div></div><button type="button" class="batch-remove" data-remove-entry="'+index+'" aria-label="Remove entry '+(index+1)+'" '+(batchBusy?'disabled':'')+'>×</button></div>';
+    }).join(''):'<div class="batch-empty">No entries added yet. Complete the form and add an entry.</div>';
+    $('batchList').querySelectorAll('[data-remove-entry]').forEach(button=>button.addEventListener('click',()=>{if(batchBusy)return;pendingEntries.splice(Number(button.dataset.removeEntry),1);renderQueue();}));
+  }
+  function historySafe(value){return String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(batchBusy||!form.reportValidity())return;
+    const entry=collectEntry();
+    pendingEntries.push(entry);renderQueue();resetForNextEntry();
+    showStatus('Entry added to queue. You can add more entries or submit the whole queue.','success');
+  });
+  $('clearQueueButton').addEventListener('click',()=>{if(batchBusy)return;pendingEntries.length=0;renderQueue();$('batchProgress').textContent='';showStatus('Submission queue cleared.','success');});
+  function submitNextQueuedEntry(index,completed){
+    if(index>=pendingEntries.length){
+      batchBusy=false;renderQueue();$('batchProgress').textContent='All '+completed+' entries submitted successfully.';
+      showStatus(completed+' entries submitted successfully.','success');
+      form.reset();setTodayIfEmpty();loadHistoryRecords();return;
+    }
+    const entry=pendingEntries[index];
+    $('batchProgress').textContent='Submitting entry '+(index+1)+' of '+pendingEntries.length+'…';
+    google.script.run.withSuccessHandler(result=>{
+      // Remove only the confirmed successful entry. If a later item fails,
+      // the remaining entries stay queued and can be retried.
+      pendingEntries.shift();renderQueue();
+      submitNextQueuedEntry(0,completed+1);
+    }).withFailureHandler(error=>{
+      batchBusy=false;renderQueue();
+      const message=error&&error.message?error.message:String(error);
+      $('batchProgress').textContent=completed+' submitted; '+pendingEntries.length+' remaining in queue. The next entry failed: '+message;
+      showStatus('Stopped after '+completed+' successful submission(s). Remaining entries are still in the queue. '+message,'error');
+      if(completed>0)loadHistoryRecords();
+    }).submitWardEmotEntry(entry);
+  }
+  submit.addEventListener('click',()=>{
+    if(batchBusy||!pendingEntries.length)return;
+    batchBusy=true;renderQueue();$('batchProgress').textContent='Preparing submissions…';status.className='status';
+    submitNextQueuedEntry(0,0);
+  });
+  renderQueue();
+  form.addEventListener('reset',()=>setTimeout(setTodayIfEmpty,0));
+
+  // MONTHLY HISTORY — uses the existing getHistoryRecords() backend.
+  let activeHistoryCategory='All';
+  let historyCurrentRecords=[];
+  let calendarMonth=new Date();calendarMonth.setDate(1);
+  let selectedCalendarDate='';
+  let activeHistoryView='calendar';
+  const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function dateKey(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');}
+  function monthRange(){const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();return {from:dateKey(y,m,1),to:dateKey(y,m,new Date(y,m+1,0).getDate())};}
+  function setHistoryView(view){activeHistoryView=view;$('calendarView').classList.toggle('hidden',view!=='calendar');$('listView').classList.toggle('hidden',view!=='list');$('calendarViewButton').classList.toggle('active',view==='calendar');$('listViewButton').classList.toggle('active',view==='list');$('calendarViewButton').setAttribute('aria-pressed',String(view==='calendar'));$('listViewButton').setAttribute('aria-pressed',String(view==='list'));}
+  function historyEscape(value){return String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function loadHistoryRecords(){
+    const range=monthRange();
+    $('calendarMonthLabel').textContent=monthNames[calendarMonth.getMonth()]+' '+calendarMonth.getFullYear();
+    $('calendarGrid').innerHTML='<div class="history-empty" style="grid-column:1/-1">Loading monthly activity…</div>';
+    $('selectedDayRecords').textContent='Loading records…';
+    ['statTotal','statWard','statEmot','statElot'].forEach(id=>$(id).textContent='…');
+    google.script.run.withSuccessHandler(renderHistoryRecords).withFailureHandler(err=>{$('calendarGrid').innerHTML='<div class="history-empty history-error" style="grid-column:1/-1">'+historyEscape(err.message||String(err))+'</div>';['statTotal','statWard','statEmot','statElot'].forEach(id=>$(id).textContent='—');}).getHistoryRecords({from:range.from,to:range.to,category:activeHistoryCategory,query:$('historySearch').value.trim()});
+  }
+  function procedureIcon(procedure){const p=String(procedure||'').toLowerCase();if(/cast|pop|plaster|bivalv|split|removal|application/.test(p))return {icon:'▤',label:'Casting'};if(/tenotomy|surg|release|lengthening|operation|fixation|k-wire|wire/.test(p))return {icon:'✚',label:'Surgery'};if(/review|assessment|clinic|follow|x-ray|xray/.test(p))return {icon:'◎',label:'Assessment'};return {icon:'◇',label:'Other procedure'};}
+  function renderHistoryRecords(data){
+    historyCurrentRecords=data.records||[];
+    const counts={WARD:0,EMOT:0,ELOT:0};historyCurrentRecords.forEach(r=>{const k=String(r.category||'').toUpperCase();if(Object.prototype.hasOwnProperty.call(counts,k))counts[k]++;});
+    $('statTotal').textContent=historyCurrentRecords.length;$('statWard').textContent=counts.WARD;$('statEmot').textContent=counts.EMOT;$('statElot').textContent=counts.ELOT;$('historyCount').textContent=historyCurrentRecords.length;
+    const byDate={};historyCurrentRecords.forEach((r,i)=>{const key=String(r.date||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(key))return;(byDate[key]||(byDate[key]=[])).push({...r,_index:i});});
+    renderHistoryList();
+    const dates=Object.keys(byDate).sort();if(!selectedCalendarDate||!byDate[selectedCalendarDate])selectedCalendarDate=dates.includes(dateKey(calendarMonth.getFullYear(),calendarMonth.getMonth(),new Date().getDate()))?dateKey(calendarMonth.getFullYear(),calendarMonth.getMonth(),new Date().getDate()):(dates[0]||dateKey(calendarMonth.getFullYear(),calendarMonth.getMonth(),1));
+    renderCalendar(byDate);
+    renderSelectedDay(byDate[selectedCalendarDate]||[]);
+  }
+  function renderCalendar(byDate){
+    const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),first=new Date(y,m,1),offset=first.getDay(),days=new Date(y,m+1,0).getDate();
+    $('calendarMonthLabel').textContent=monthNames[m]+' '+y;
+    const weekdays=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let html=weekdays.map(d=>'<div class="calendar-weekday">'+d+'</div>').join('');
+    const today=new Date(),todayKey=dateKey(today.getFullYear(),today.getMonth(),today.getDate());
+    const prevDays=new Date(y,m,0).getDate();
+    for(let i=0;i<42;i++){let day,month=y,monthIndex=m,outside=false;if(i<offset){day=prevDays-offset+i+1;monthIndex=m-1;outside=true;}else if(i>=offset+days){day=i-offset-days+1;monthIndex=m+1;outside=true;}else day=i-offset+1;
+      let yy=month,mm=monthIndex;if(mm<0){yy--;mm=11;}if(mm>11){yy++;mm=0;}const key=dateKey(yy,mm,day),records=byDate[key]||[],unique=[];records.forEach(r=>{const item=procedureIcon(r.procedure);if(!unique.some(x=>x.label===item.label))unique.push(item);});
+      const icons=unique.slice(0,3).map(x=>'<span class="procedure-icon" title="'+historyEscape(x.label)+'">'+x.icon+'</span>').join('')+(unique.length>3?'<span class="more-icons">+'+(unique.length-3)+'</span>':'');
+      html+='<button type="button" class="calendar-day'+(outside?' outside':'')+(key===selectedCalendarDate?' selected':'')+(key===todayKey?' today':'')+'" data-calendar-date="'+key+'" '+(outside?'disabled':'')+' aria-label="'+key+', '+records.length+' records"><span class="day-top"><span class="day-number">'+day+'</span>'+(records.length?'<span class="day-count">'+records.length+'</span>':'')+'</span><span class="day-icons">'+icons+'</span></button>';
+    }
+    $('calendarGrid').innerHTML=html;$('calendarGrid').querySelectorAll('[data-calendar-date]').forEach(btn=>btn.addEventListener('click',()=>{selectedCalendarDate=btn.dataset.calendarDate;renderCalendar(byDate);renderSelectedDay(byDate[selectedCalendarDate]||[]);}));
+  }
+  function renderHistoryList(){if(!historyCurrentRecords.length){$('historyRecords').className='history-empty';$('historyRecords').textContent='No records found for this month.';return;}let lastDay='',markup='';historyCurrentRecords.forEach((record,index)=>{if(record.date!==lastDay){lastDay=record.date;const date=new Date(record.date+'T12:00:00');markup+='<div class="history-day">'+historyEscape(date.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'</div>'; }const identity=record.name||record.wch||'Patient details not recorded',staff=[record.staff1,record.staff2,record.mo].filter(Boolean).join(' · ');markup+='<button class="history-record" type="button" data-history-index="'+index+'"><span class="history-dot"></span><span class="history-recordmain"><span class="history-procedure">'+historyEscape(record.procedure||'Procedure not specified')+'</span><span class="history-meta">'+historyEscape(identity)+(staff?' · '+historyEscape(staff):'')+'</span></span><span class="history-tag">'+historyEscape(record.category)+'</span></button>';});$('historyRecords').className='';$('historyRecords').innerHTML=markup;$('historyRecords').querySelectorAll('[data-history-index]').forEach(btn=>btn.addEventListener('click',()=>showHistoryDetails(historyCurrentRecords[Number(btn.dataset.historyIndex)])));}
+  function renderSelectedDay(records){const parts=selectedCalendarDate.split('-').map(Number),date=new Date(parts[0],parts[1]-1,parts[2]);$('selectedDayTitle').textContent=date.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('selectedDayCount').textContent=records.length+' record'+(records.length===1?'':'s');if(!records.length){$('selectedDayRecords').className='history-empty';$('selectedDayRecords').textContent='No procedures recorded on this date.';return;}$('selectedDayRecords').className='';$('selectedDayRecords').innerHTML=records.map(r=>{const identity=r.name||r.wch||'Patient details not recorded',staff=[r.staff1,r.staff2,r.mo].filter(Boolean).join(' · ');return '<button class="history-record" type="button" data-record-row="'+r._index+'"><span class="history-dot"></span><span class="history-recordmain"><span class="history-procedure">'+historyEscape(r.procedure||'Procedure not specified')+'</span><span class="history-meta">'+historyEscape(identity)+(staff?' · '+historyEscape(staff):'')+'</span></span><span class="history-tag">'+historyEscape(r.category)+'</span></button>';}).join('');$('selectedDayRecords').querySelectorAll('[data-record-row]').forEach(btn=>btn.addEventListener('click',()=>showHistoryDetails(historyCurrentRecords[Number(btn.dataset.recordRow)])));}
+  function showHistoryDetails(record){const fields=[['Date',record.dateDisplay||record.date],['Category',record.category],['Patient',record.name],['WCH number',record.wch],['Procedure',record.procedure],['Staff 1 / MA',record.staff1],['Staff 2',record.staff2],['MO',record.mo],['Complication',record.complication],['Source sheet',record.source],['Source row',record.rowNumber]].filter(pair=>pair[1]!==''&&pair[1]!=null);$('historyModalTitle').textContent=record.procedure||'Record details';$('historyModalContent').innerHTML=fields.map(pair=>'<div class="history-detail"><small>'+historyEscape(pair[0])+'</small><div>'+historyEscape(pair[1])+'</div></div>').join('');$('historyModalBack').classList.add('show');}
+  $('calendarViewButton').addEventListener('click',()=>setHistoryView('calendar'));$('listViewButton').addEventListener('click',()=>setHistoryView('list'));
+  $('prevMonth').addEventListener('click',()=>{calendarMonth.setMonth(calendarMonth.getMonth()-1);selectedCalendarDate='';loadHistoryRecords();});$('nextMonth').addEventListener('click',()=>{calendarMonth.setMonth(calendarMonth.getMonth()+1);selectedCalendarDate='';loadHistoryRecords();});$('calendarToday').addEventListener('click',()=>{calendarMonth=new Date();calendarMonth.setDate(1);selectedCalendarDate='';loadHistoryRecords();});
+  document.querySelectorAll('[data-history-category]').forEach(button=>button.addEventListener('click',()=>{activeHistoryCategory=button.dataset.historyCategory;document.querySelectorAll('[data-history-category]').forEach(item=>item.classList.toggle('active',item===button));loadHistoryRecords();}));
+  $('historySearchButton').addEventListener('click',loadHistoryRecords);$('historySearch').addEventListener('keydown',event=>{if(event.key==='Enter')loadHistoryRecords();});
+  $('historyCloseModal').addEventListener('click',()=>$('historyModalBack').classList.remove('show'));
+  $('historyModalBack').addEventListener('click',event=>{if(event.target===$('historyModalBack'))$('historyModalBack').classList.remove('show');});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'){$('historyModalBack').classList.remove('show');closeThemeMenu();}});
+
+  // Load the current month's clinical activity on page open.
+  setHistoryView('calendar');
+  loadHistoryRecords();
+})();
+</script></body></html>
+
+
+
+
